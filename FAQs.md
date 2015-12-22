@@ -1,0 +1,38 @@
+0. 查看日志
+
+> tail -f logs/jumpserver.log  
+
+里面包含了详细的日志，包含了账号和密码，一切完成后，请将 jumpserver.conf中的log改为 warning等
+
+1. 推送系统用户失败
+
+在系统用户列表，点击系统用户名称，查看系统用户详情，把鼠标放到失败按钮上，会看到失败的原因，
+通常是因为 管理账号添加的不对（见管理账号名称解释），或服务器没有安装sudo(推送系统用户时，会推送sudo设置)
+
+2. 邮件发送失败
+
+如果出现mail,smtp等错误通常都是由于发送邮件导致的，请尝试不同提供商的邮件设置
+
+3. service启动失败
+
+请进入jumpserver目录，手动运行 
+
+> python manage.py runserver 0.0.0.0:80
+> python run_websocket.py 
+
+如果启动失败，可能是由于 80端口和3000端口已经被占用，或者数据库账号密码不对，请检查
+
+4. 监控，websocket, web命令执行失败
+
+他们会像运行的websocket服务发起请求， 可能是websocket没有启动，可能是Jumpserver.conf中 websocket的地址不正确，
+务必保证设置的地址用户可以访问到(映射或防火墙等)
+
+5. Crypto，HAVE_DECL_MPZ_POWM_SEC等错误
+
+很常见的错误，通常是由 pycrypto的版本问题，请卸载重新安装
+
+> pip uninstall pycrypto 
+> rm -rf /usr/lib64/python2.6/site-packages/Crypto/
+> pip install pycrypto
+
+
