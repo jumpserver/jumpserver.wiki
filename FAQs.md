@@ -17,13 +17,14 @@
 	请进入jumpserver目录，手动运行 
 
 	> python manage.py runserver 0.0.0.0:80
+
 	> python run_websocket.py 
 
 	如果启动失败，可能是由于 80端口和3000端口已经被占用，或者数据库账号密码不对，请检查
 
 4. 监控，websocket, web命令执行失败
 
-	他们会像运行的websocket服务发起请求， 可能是websocket没有启动，可能是Jumpserver.conf中 websocket的地址不正确，务必保证设置的地址用户可以访问到(映射或防火墙等), service.sh先关掉服务器，手动运行（见 3), 查看websocket的log
+	他们会像运行的websocket服务发起请求， 可能是websocket没有启动，可能是Jumpserver.conf中 websocket的地址不正确，务必保证设置的地址用户可以访问到(映射或防火墙等), service.sh先关掉服务器，手动运行（见 3), 查看websocket的console输出
 
 
 5. Crypto，HAVE_DECL_MPZ_POWM_SEC等错误
