@@ -23,7 +23,8 @@
 
 4. 监控，websocket, web命令执行失败
 
-	他们会像运行的websocket服务发起请求， 可能是websocket没有启动，可能是Jumpserver.conf中 websocket的地址不正确，务必保证设置的地址用户可以访问到(映射或防火墙等)
+	他们会像运行的websocket服务发起请求， 可能是websocket没有启动，可能是Jumpserver.conf中 websocket的地址不正确，务必保证设置的地址用户可以访问到(映射或防火墙等), service.sh先关掉服务器，手动运行（见 3), 查看websocket的log
+
 
 5. Crypto，HAVE_DECL_MPZ_POWM_SEC等错误
 
