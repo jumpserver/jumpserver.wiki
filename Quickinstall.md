@@ -6,7 +6,7 @@
 	selinux disable
 	
 ####开始
-**1. 安装git**
+**1. 安装依赖rpm**
 
 > yum -y install epel-release
  
@@ -32,6 +32,8 @@
  *根据提示输入相关信息，完成安装，完成安装后，请访问web，继续查看后续文档*
  
  *如果启动失败，请返回上层目录，手动运行 ./service.sh start启动*
+
+ *默认账号密码 admin 5Lov@wife
  
 #### 注意
 	1. 后端服务器需要有python环境才能使用推送用户，批量命令等功能
