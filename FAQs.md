@@ -47,4 +47,5 @@
 
 8. 中文报错 'ascii' codec can't encode characters in position 6-7: ordinal not in range(128)
 > export LANG='en_US.UTF-8' 
+
 > sed -i 's/LANG=.*/LANG=en_US.UTF-8/g' /etc/sysconfig/i18n
