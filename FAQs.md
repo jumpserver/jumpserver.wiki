@@ -46,4 +46,5 @@
     数据库默认设置的闲时超时时间为 8小时，请增大该超时时间，保证连接不被数据库断开。 可以增加 执行 python manage.py crontab add 定期收集资产信息，保证每天连接都有使用
 
 8. 中文报错 'ascii' codec can't encode characters in position 6-7: ordinal not in range(128)
-> export LANG='en_US.UTF-8' && sed -i 's/LANG=.*/LANG=en_US.UTF-8/g' /etc/sysconfig/i18n
+> export LANG='en_US.UTF-8' 
+> sed -i 's/LANG=.*/LANG=en_US.UTF-8/g' /etc/sysconfig/i18n
