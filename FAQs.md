@@ -46,7 +46,9 @@
     数据库默认设置的闲时超时时间为 8小时，请增大该超时时间，保证连接不被数据库断开。 可以增加 执行 python manage.py crontab add 定期收集资产信息，保证每天连接都有使用
 
 8. 中文报错 'ascii' codec can't encode characters in position 6-7: ordinal not in range(128)
-    # cd /opt/jumpserver/install 
-    # cp zzjumpserver.sh /etc/profile.d
-    # vim /etc/passwd 修改用户的shell为bash
+    > cd /opt/jumpserver/install 
+
+    > cp zzjumpserver.sh /etc/profile.d
+
+    > vim /etc/passwd 修改用户的shell为bash
     更新没有测试导致的，已经回滚
