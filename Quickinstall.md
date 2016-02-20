@@ -31,6 +31,8 @@
 > 
 > python install.py
 
+> cd ..
+> python manage.py crontab add   # 运行crontab，定期处理失效连接，定期更新资产信息
 
  *根据提示输入相关信息，完成安装，完成安装后，请访问web，继续查看后续文档*
  
