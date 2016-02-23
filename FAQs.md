@@ -1,4 +1,4 @@
-0. 查看日志
+**0. 查看日志**
 
 	> tail -f logs/jumpserver.log  
 
