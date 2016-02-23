@@ -1,4 +1,4 @@
-## 欢迎来Jumpserver Wiki
+## 中文指南
 
 1. [概览](./Overview)
 2. [快速安装](./Quickinstall)
@@ -10,4 +10,6 @@
 8. [FAQs](./FAQs)
 9. 开发者
 10. 联系我们
+
+## English Guide
 
