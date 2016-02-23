@@ -13,7 +13,7 @@
 
 > yum -y install epel-release
  
-> yum -y install git python-pip mysql-devel gcc automake autoconf python-devel vim sshpass lrzsz
+> yum -y install git python-pip mysql-devel gcc automake autoconf python-devel vim sshpass lrzsz readline-devel
 
 **2. 下载jumpserver**
 
