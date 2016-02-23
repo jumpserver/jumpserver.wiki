@@ -1,12 +1,14 @@
-**0. 查看日志**
+1. 查看日志
 
-	> tail -f logs/jumpserver.log  
+	tail -f  /opt/jumpserver/logs/jumpserver.log
 
 	里面包含了详细的日志，包含了账号和密码，一切完成后，请将 jumpserver.conf中的log改为 warning等
 
-1. 推送系统用户失败
+2. 推送系统用户失败,Authentication failed
 
 	在系统用户列表，点击系统用户名称，查看系统用户详情，把鼠标放到失败按钮上，会看到失败的原因，通常是因为 管理账号添加的不对（见管理账号名称解释），或服务器没有安装sudo(推送系统用户时，会推送sudo设置)
+
+
 
 2. 邮件发送失败
 
