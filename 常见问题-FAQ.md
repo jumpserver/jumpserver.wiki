@@ -83,7 +83,22 @@
 
 	>  在jumpserver上新建系统用户并推送，其实相当于 ssh 管理账户@somehost -e 'useradd 系统账号', 
 
-	> 当然，我们是用ansible完成这样的操作
+	> 当然，我们是用ansible完成这样的操作,流程图如下图
+
+
+   ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/8.jpg)
+
+
+8. web登录，当前帐号是admin 账号，想WebTerminal,报没有授权系统用户如下图 
+
+  ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/9.png)
+
+    > 原因：admin超级管理员也是需要在授权规则里添加 
+
+    > 解决：授权规则里添加 admin，如下图
+
+  ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/10.png)
+
 
 8. 隔天后web连接terminal  Connection Reset By Peer
 
