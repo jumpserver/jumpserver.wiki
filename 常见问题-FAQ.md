@@ -65,7 +65,7 @@
 
   ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/21.png)
 
- ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/31.png)
+  ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/31.png)
 
 	> 很常见的错误，通常是由 pycrypto的版本问题，请卸载重新安装
 
