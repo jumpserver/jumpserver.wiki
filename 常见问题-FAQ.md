@@ -222,3 +222,9 @@
     > 原因：浏览器兼容性问题 
 
     > 解决：chrome 43 以上 
+
+16. 报错如图 
+
+   ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/20.png)
+
+    > 解决：pip install paramiko --upgrade 
