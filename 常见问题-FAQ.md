@@ -272,25 +272,13 @@
 
    ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/28.png)
 
-export LANG='zh_CN.UTF-8'
+    > export LANG='zh_CN.UTF-8'
 
     > if [ "$USER" != "admin" ] && [ "$USER" != "root" ];then
 
-    >         python /opt/jumpserver/connect.py
+    > ...
 
-    >         if [ $USER == 'guanghongwei' ];then
-
-    >             echo
-
-    >         else
-
-    >            exit 3
-
-    >             echo
-
-    >        fi
-
-    >  fi
+    > ...
 
 
 22. 用户无法登录、登录时闪退 
@@ -312,7 +300,6 @@ export LANG='zh_CN.UTF-8'
 23. ssh密钥登录不上，如图 
 
    ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/26.png)
-
 
     > 原因：172.19.16.230是Client端（后端服务器），而直接登录后端服务器肯定不对 
 
