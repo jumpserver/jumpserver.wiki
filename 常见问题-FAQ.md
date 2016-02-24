@@ -44,40 +44,42 @@
 	> 解决：vim /opt/jumpserver/jumpserver.conf 中 email_use_tls = False 将False改为True 
 
 
-3. service启动失败
+4. service启动失败
 
-	请进入jumpserver目录，手动运行 
+	> 请进入jumpserver目录，手动运行 
 
 	> python manage.py runserver 0.0.0.0:80
 
 	> python run_websocket.py 
 
-	如果启动失败，可能是由于 80端口和3000端口已经被占用，或者数据库账号密码不对，请检查
+	> 注：如果启动失败，可能是由于 80端口和3000端口已经被占用，或者数据库账号密码不对，请检查
 
-4. 监控，websocket, web命令执行失败
+5. 监控，websocket, web命令执行失败
 
-	他们会像运行的websocket服务发起请求， 可能是websocket没有启动，可能是Jumpserver.conf中 websocket的地址不正确，务必保证设置的地址用户可以访问到(映射或防火墙等), service.sh先关掉服务器，手动运行（见 3), 查看websocket的console输出
+	> 他们会像运行的websocket服务发起请求， 可能是websocket没有启动，可能是Jumpserver.conf中 websocket的地址不正确，务必保证设置的地址用户可以访问到(映射或防火墙等), service.sh先关掉服务器，手动运行（见 3), 查看websocket的console输出
 
 
-5. Crypto，HAVE_DECL_MPZ_POWM_SEC等错误
+6. Crypto，HAVE_DECL_MPZ_POWM_SEC等错误
 
-	很常见的错误，通常是由 pycrypto的版本问题，请卸载重新安装
+	> 很常见的错误，通常是由 pycrypto的版本问题，请卸载重新安装
 
 	> pip uninstall pycrypto 
 	
 	> rm -rf /usr/lib64/python2.6/site-packages/Crypto/
+
+	> rm -rf  /usr/lib64/python2.6/site-packages/pycrypto-2.6.1-py2.6-linux-x86_64.egg（大部分不执行这条就能解决）
 	
 	> pip install pycrypto
 
-6. 用户，系统用户，管理用户对比
+7. 用户，系统用户，管理用户对比
 
-    为了简单的描述这个问题，我们举例来说明， 用户 小明(公司员工)， 系统用户 dev(后端服务器上存在的账号), 授权时将 系统用户dev在某台服务器授权给小明时，这是小明登陆后面的服务器，其实是登陆了服务器上的dev用户, 类似  [xiaoming@localhost ~]$ ssh dev@somehost 。管理账号是为了帮助大家推送系统用户用的，在jumpserver上新建系统用户并推送，其实相当于 ssh 管理账户@somehost -e 'useradd 系统账号', 当然，我们是用ansible完成这样的操作
+	> 为了简单的描述这个问题，我们举例来说明， 用户 小明(公司员工)， 系统用户 dev(后端服务器上存在的账号), 授权时将 系统用户dev在某台服务器授权给小明时，这是小明登陆后面的服务器，其实是登陆了服务器上的dev用户, 类似  [xiaoming@localhost ~]$ ssh dev@somehost 。管理账号是为了帮助大家推送系统用户用的，在jumpserver上新建系统用户并推送，其实相当于 ssh 管理账户@somehost -e 'useradd 系统账号', 当然，我们是用ansible完成这样的操作
 
-7. 隔天后web连接terminal  Connection Reset By Peer
+8. 隔天后web连接terminal  Connection Reset By Peer
 
     数据库默认设置的闲时超时时间为 8小时，请增大该超时时间，保证连接不被数据库断开。 可以增加 执行 python manage.py crontab add 定期收集资产信息，保证每天连接都有使用
 
-8. 中文报错 'ascii' codec can't encode characters in position 6-7: ordinal not in range(128)
+9. 中文报错 'ascii' codec can't encode characters in position 6-7: ordinal not in range(128)
     > cd /opt/jumpserver/install 
 
     > cp zzjumpserver.sh /etc/profile.d
