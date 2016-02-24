@@ -7,7 +7,8 @@
 
 * [[Quick Install]]
 * [[Quick Start]]
-* File：[[安装|File: 安装图解]]，[[应用|File: 应用图解]]
+* [[安装图解]]
+* [[应用图解]]
 
 ### 参与 Jumpserver 开发
 
