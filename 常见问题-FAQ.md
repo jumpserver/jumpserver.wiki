@@ -1,24 +1,30 @@
-**1. 查看日志**
+1. 查看日志
 
-	> tail -f  /opt/jumpserver/logs/jumpserver.log
+   >  tail -f  /opt/jumpserver/logs/jumpserver.log
 
-	里面包含了详细的日志，包含了账号和密码，一切完成后，请将 jumpserver.conf中的log改为 warning等
+   >  注：里面包含了详细的日志，包含了账号和密码，一切完成后，请将 jumpserver.conf中的log改为 warning等
 
-**2. 推送系统用户失败,Authentication failed**
+2. 推送系统用户失败,Authentication failed，报错如下图
 
    ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/0.png)
 
-   在系统用户列表,点击系统用户名称，查看系统用户详情，**把鼠标放到失败按钮上**，会看到失败的原因如图
+   > 在系统用户列表,点击系统用户名称，查看系统用户详情，**把鼠标放到失败按钮上**，会看到失败的原因，如下图
 
    ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/1.png)
 
-**原因：**管理用户密码不对
 
-**解决：**
+   >  原因：管理用户不对或密码不对
 
-2. 邮件发送失败
+   >  解决：查检你的管理帐号设置的正确，管理帐号是后端服务器真实存在的，再重新推送。如下图
 
-	如果出现mail,smtp等错误通常都是由于发送邮件导致的，请尝试不同提供商的邮件设置
+   ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/3.jpg)
+
+
+3. 安装时或加用户发送邮件发送失败
+
+	> 如果出现mail,smtp等错误通常都是由于发送邮件导致的，请尝试不同提供商的邮件设置
+
+
 
 3. service启动失败
 
