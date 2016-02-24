@@ -142,7 +142,7 @@
    ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/15.png)
 
 
-    > 原因：数据库超时 如下图
+    > 1.原因：数据库超时 如下图
 
    ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/16.png)
 
@@ -152,13 +152,15 @@
 
     > vim __init__.py  在122行处修改
  
-    > if self.connection is None or not self.is_usable():
+    > if self.connection is None **or not self.is_usable():**
 
-    > 注：红色为修改部分 
+    > 注：字体加粗为修改部分 
 
     > 如果修改django相关代码没解决，在参考以下这个方法 
 
-    > 解决：需要把数据库的timeout设置长些，如：wait_timeout            = 864000 
+    > 解决：需要把数据库的timeout设置长些
+
+    > wait_timeout            = 864000 
 
     > mysql&gt;set global wait_timeout=864000; 
 
@@ -170,4 +172,19 @@
 
     > interactive_timeout  = 864000 
 
-    > 2)原因：Websocket: session_key: 这个后面是空的 
+    > 2.原因：Websocket: session_key: 这个后面是空的 如下图
+
+   ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/17.png)
+
+    > 注：可以查看日志 tail -n 30 /opt/jumpserver/logs/jumpserver.log  确认一下是不是这个原因 
+
+    > 正常是这样run_websocket.py - DEBUG - Websocket: session_key: 5x9dt47i4oluoeyusw3feav7b81lai86
+
+    > 解决：可能是访问地址和jumpserver.conf的[websocket]部分写的不一致 
+
+    > vim /opt/jumpserver/jumpserver.conf 
+
+    > [websocket] 
+
+    > web_socket_host = 192.168.20.137:3000
+
