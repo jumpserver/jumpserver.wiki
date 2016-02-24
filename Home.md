@@ -7,7 +7,7 @@
 
 ### 部署 Jumpserver
 
-* Diagram：[[安装|Diagram：Install]]，[[使用|Diagram：Use]]
+* Diagram：[[安装|Diagram Install]]，[[使用|Diagram：Use]]
 
 ### 参与 Jumpserver 的开发
 
