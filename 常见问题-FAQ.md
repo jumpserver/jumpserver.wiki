@@ -274,23 +274,23 @@
 
 export LANG='zh_CN.UTF-8'
 
-if [ "$USER" != "admin" ] && [ "$USER" != "root" ];then
+    > if [ "$USER" != "admin" ] && [ "$USER" != "root" ];then
 
-        python /opt/jumpserver/connect.py
+    >         python /opt/jumpserver/connect.py
 
-        if [ $USER == 'guanghongwei' ];then
+    >         if [ $USER == 'guanghongwei' ];then
 
-            echo
+    >             echo
 
-        else
+    >         else
 
-            exit 3
+    >            exit 3
 
-            echo
+    >             echo
 
-       fi
+    >        fi
 
-fi
+    >  fi
 
 
 22. 用户无法登录、登录时闪退 
