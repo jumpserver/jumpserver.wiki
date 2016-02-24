@@ -1,8 +1,7 @@
 ### 使用 Jumpserver
 
 * Overview：[[概览]]
-* FAQ：[[常见问题]]
-* Term Explain：[[名词解释]]
+* FAQ：[[应用|FAQ: 应用]，[[名词|FAQ:名词解释]]
 
 ### 安装部署 Jumpserver
 * Quick：[[安装|快速安装 Quick Install]]，[[开始|快速开始 Quick Start]]
