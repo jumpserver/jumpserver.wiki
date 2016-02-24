@@ -1,3 +1,5 @@
+### 核心概念
+
 ### 使用 Jumpserver
 
 * Quick：[[安装|快速安装 Quick Install]]，[[开始|快速开始 Quick Start]]
