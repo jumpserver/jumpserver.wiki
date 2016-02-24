@@ -1,3 +1,5 @@
+### 应用问题 FAQ
+
 1. 查看日志
 
    >  tail -f  /opt/jumpserver/logs/jumpserver.log
