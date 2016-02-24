@@ -228,3 +228,19 @@
    ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/21.png)
 
     > 解决：pip install paramiko --upgrade 
+
+17. 推送系统用户时，报错：visudo:command not found 
+
+   ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/24.png)
+
+    > 原因：centos 系统版本 < 6.0会有这个问题 
+
+    > 解决：ln -s /usr/sbin/visudo /usr/bin/visudo 加了个软连接 可以了 
+
+18. 报错UnicodeEncodeError如图 
+
+   ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/23.png)
+
+    > 原因：主机名不支持用中文 
+
+    > 解决：主机名不要用中文 
