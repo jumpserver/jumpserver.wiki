@@ -215,9 +215,9 @@
 
 15. web terminal 登录后会自动换行，以及执行命令有一个“-”就会换行，如下图 
 
-   ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/18.png)
-
    ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/19.png)
+
+   ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/20.png)
 
     > 原因：浏览器兼容性问题 
 
@@ -225,6 +225,6 @@
 
 16. 报错如图 
 
-   ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/20.png)
+   ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/21.png)
 
     > 解决：pip install paramiko --upgrade 
