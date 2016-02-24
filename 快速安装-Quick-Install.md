@@ -46,6 +46,6 @@
 	3. 默认账号密码 admin 5Lov@wife
  
 #### 注意：Client端（后端服务器）无需安装，环境要求满足以下条件
-	1. 后端服务器需要有python环境才能使用推送用户，批量命令等功能
+	1. 后端服务器需要有python、sudo环境才能使用推送用户，批量命令等功能
 
 	2. 后端服务器如果开启了selinux，请安装 libselinux-python
