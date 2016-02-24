@@ -250,19 +250,19 @@
     > 解决：主机名不要用中文 
 
 
-20. 在web-terminal 界面，使用ll 命令，如果出来的内容有中文，会导致界面无响应 
+19. 在web-terminal 界面，使用ll 命令，如果出来的内容有中文，会导致界面无响应 
 
     > 原因：原先是LANG=zh_CN.GB18030 
 
     > 解决：使用root帐号再/etc/sysconfig/i18n 修改内容LANG=&quot;zh_CN.UTF-8&quot; 
 
-21. 使用vi /etc/resolv.conf  ，web界面无响应了 
+20. 使用vi /etc/resolv.conf  ，web界面无响应了 
 
     > 原因：使用的普通用户没有操作这些文件夹的权限 
 
     > 解决：用root帐号赋予权限就可以了 
 
-22. 没有该用户，或许你是以root运行的 No that user
+21. 没有该用户，或许你是以root运行的 No that user
 
    ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/29.png)
  
@@ -292,9 +292,35 @@ if [ "$USER" != "admin" ] && [ "$USER" != "root" ];then
 
 fi
 
+22. 用户无法登录、登录时闪退 
 
-19. jumpserver如何更新代码
+    > 解决：解决就是进入单用户模式，cd /etc/profile.d 删除目录下的zzjumpserver.sh，然后reboot 重启就可以登录了
+
+   ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/27.png)
+
+    > 注：文件是被保护的不能删除 运行下面命令 把系统文件权限改成可读写（rw），命令mount -o remount,rw / 
+
+    > 登录后:cd /opt/jumpserver/install/ 
+
+    > vim zzjumpserver.sh 
+
+    > 同问题21.没有该用户，或许你是以root运行的 No that user 解决方法修改文件
  
-    > cd /opt/jumpserver 
+    > 然后cp /opt/jumpserver/install/zzjumpserver.sh /etc/profile.d/ 
 
-    > git pul
+23. ssh密钥登录不上，如图 
+
+   ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/26.png)
+
+
+    > 原因：172.19.16.230是Client端（后端服务器），而直接登录后端服务器肯定不对 
+
+    > 解决：35054用户应该先登录jumpserver 在跳转登录172.19.16.230 
+
+24. jumpserver如何更新代码
+ 
+    > cd /opt/jumpserver
+ 
+    > git pull 
+
+   ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/25.png)
