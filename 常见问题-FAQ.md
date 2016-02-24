@@ -8,12 +8,12 @@
 
    ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/0.png)
 
-   在系统用户列表,点击系统用户名称，查看系统用户详情，**把鼠标放到失败按钮上**，会看到失败的原因
+   在系统用户列表,点击系统用户名称，查看系统用户详情，**把鼠标放到失败按钮上**，会看到失败的原因如图
 
-    
-    ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/1.png)
+   ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/1.png)
 
 **原因：**管理用户密码不对
+
 **解决：**
 
 2. 邮件发送失败
