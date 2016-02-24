@@ -312,3 +312,13 @@
     > git pull 
 
    ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/25.png)
+
+
+25. 推送系统用户失败：错误提示是/var/tmp/scl5N8iRw: line 8: -k: command not found 
+
+   ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/30.png)
+
+    > 原因：后端服务器安装了软件（如devtoolset）会修改PATH 导致sudo命令的路径不是/usr/bin/sudo 
+which sudo查看sudo命令的路径是否为/usr/bin/sudo 
+
+    > 解决：可以弄个软链接 或者 把路径改回去 或者 卸载软件 
