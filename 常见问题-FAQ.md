@@ -270,21 +270,27 @@
 
     > vim zzjumpserver.sh 
 
-   ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/30.png)
+   ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/28.png)
 
-`#!/bin/bash `
+export LANG='zh_CN.UTF-8'
 
-`export LANG='zh_CN.UTF-8' `
+if [ "$USER" != "admin" ] && [ "$USER" != "root" ];then
 
-`if ["$USER" !=  "admin" ] && [ "$USER" != "root" ];then `
-        `python /opt/jumpserver/connect.py `
-        `if [ $USER == 'guanghongwei' ];then `
-            `echo `
-        `else `
-            `exit 3 `
-            `echo `
-        `fi `
-`fi `
+        python /opt/jumpserver/connect.py
+
+        if [ $USER == 'guanghongwei' ];then
+
+            echo
+
+        else
+
+            exit 3
+
+            echo
+
+       fi
+
+fi
 
 
 19. jumpserver如何更新代码
