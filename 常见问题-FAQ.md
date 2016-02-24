@@ -188,3 +188,37 @@
 
     > web_socket_host = 192.168.20.137:3000
 
+    > 3.报错如图 
+
+   ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/18.png)
+
+    > 原因：使用域名或者更换ip时，没有对jumpserver.conf 配置文件进行相应修改 
+
+    > 解决：修改相应jumpserver.conf 配置文件 
+
+    > 4.原因：docker 网络配置用NAT（公网访问，默认端口：3000也要映射）
+ 
+    > 解决：web_socket_host = 宿主机的ip+端口 
+
+    > 5.原因：jumpserver部署在内网,通过防火墙提供公网端口的时候 ,连不上 
+
+    > 解决：jumpserver.conf文件
+ 
+    > [websocket] 
+
+    > web_socket_host =ip:3000 中ip地址必须是websocket映射的公网地址,否则webssh方式,连不上. 
+
+    > 6.ServerError: 端口可能不对 Connect SSH Socket Port Error, Please Correct it.
+ 
+    > 原因：后端服务器是否没有启动，关机状态。 
+
+
+15. web terminal 登录后会自动换行，以及执行命令有一个“-”就会换行，如下图 
+
+   ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/18.png)
+
+   ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/19.png)
+
+    > 原因：浏览器兼容性问题 
+
+    > 解决：chrome 43 以上 
