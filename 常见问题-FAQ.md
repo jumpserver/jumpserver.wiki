@@ -322,3 +322,97 @@
 which sudo查看sudo命令的路径是否为/usr/bin/sudo 
 
     > 解决：可以弄个软链接 或者 把路径改回去 或者 卸载软件 
+
+26. 报错如图
+
+   ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/32.png)
+
+   ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/33.png)
+
+    > 原因：更新没有测试导致的，cat /etc/passwd 用户shell为connect.py ,已经回滚 
+
+    > 解决：请更新 
+
+    > git pull 
+
+    > rm -rf /etc/profile.d/zzjumpserver.sh 
+
+    > cd /opt/jumpserver/install 
+
+    > cp zzjumpserver.sh /etc/profile.d 
+
+
+    > vim /etc/passwd 修改用户的shell为bash 
+
+    > dev:x:1002:1001::/home/dev:/bin/bash 
+
+27. 输入g没有显示组  
+
+   ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/34.png)
+
+    > 原因：授权规则 方式中 没有选择资产组   授权   
+
+    > 解决：授权规则 方式中  选择资产组   授权  输入g 才会显示 
+
+
+28. 请输入正确ID
+
+   ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/35.png)
+
+    > 原因：知道登录资产ID，直接输入ID 
+
+    > 解决：应该先输入p再输入ID 
+
+29. Error: ansible requires a json module, none found!
+
+   ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/36.png) 
+
+    > 原因：client 端python版本过低，python < 2.6 
+
+    > 解决：要不升级python要不就安装python-simplejson 
+
+
+30. 推送系统用户报错如图 LANG=C:command not found 
+
+   ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/37.png)
+
+
+    > 原因：FreeBSD 系统默认shell 为csh 
+
+    > 解决：安装bash 
+
+    > cd /usr/ports/shells/bash
+
+    > make install clean
+
+    > chsh -s /usr/local/bin/bash
+
+    > 退出：
+
+    > exit
+
+    > 在登录执行：
+
+    > echo $SHELL
+
+    > /usr/local/bin/bash  // 显示说明更改成功
+
+    > 创建软链接：
+
+    > ln -s /usr/local/bin/bash /bin/bash
+
+31.推送系统用户报错cp:/etc/sudoers: NO such file or directory ..
+
+   ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/38.png)
+
+    > 原因：FreeBSD 默认在/usr/local/etc/sudoers 
+
+    > 解决：ln -s /usr/local/etc/sudoers /etc/sudoers 
+
+32.SSH Error: Permission denied (publickey) 
+
+   ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/39.png)
+
+    > 原因：/etc/ssh/sshd_config  关闭ssh密码登录 
+
+    > 解决：PasswordAuthentication yes   #不能关闭ssh密码登录 
