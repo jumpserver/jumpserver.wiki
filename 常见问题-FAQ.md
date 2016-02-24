@@ -22,8 +22,26 @@
 
 3. 安装时或加用户发送邮件发送失败
 
-	> 如果出现mail,smtp等错误通常都是由于发送邮件导致的，请尝试不同提供商的邮件设置
+   ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/4.png)
 
+   ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/7.png)
+
+	> 原因：出现mail,smtp等错误通常都是由于发送邮件导致的
+
+	> 解决：请尝试不同提供商的邮件设置
+
+   ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/5.png)
+
+	> 原因：该邮箱并不存在
+
+	> 解决：使用真实邮箱
+
+   ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/6.png)
+
+
+	> 原因：ssl没有启用
+
+	> 解决：vim /opt/jumpserver/jumpserver.conf 中 email_use_tls = False 将False改为True 
 
 
 3. service启动失败
