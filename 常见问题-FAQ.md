@@ -292,6 +292,7 @@ if [ "$USER" != "admin" ] && [ "$USER" != "root" ];then
 
 fi
 
+
 22. 用户无法登录、登录时闪退 
 
     > 解决：解决就是进入单用户模式，cd /etc/profile.d 删除目录下的zzjumpserver.sh，然后reboot 重启就可以登录了
