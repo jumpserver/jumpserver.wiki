@@ -61,7 +61,11 @@
 	> 务必保证设置的地址用户可以访问到(映射或防火墙等), service.sh先关掉服务器，手动运行（见4), 查看websocket的console输出
 
 
-6. Crypto，HAVE_DECL_MPZ_POWM_SEC等错误
+6. Crypto，getStrongprime,HAVE_DECL_MPZ_POWM_SEC等错误
+
+  ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/21.png)
+
+ ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/31.png)
 
 	> 很常见的错误，通常是由 pycrypto的版本问题，请卸载重新安装
 
@@ -244,3 +248,47 @@
     > 原因：主机名不支持用中文 
 
     > 解决：主机名不要用中文 
+
+
+20. 在web-terminal 界面，使用ll 命令，如果出来的内容有中文，会导致界面无响应 
+
+    > 原因：原先是LANG=zh_CN.GB18030 
+
+    > 解决：使用root帐号再/etc/sysconfig/i18n 修改内容LANG=&quot;zh_CN.UTF-8&quot; 
+
+21. 使用vi /etc/resolv.conf  ，web界面无响应了 
+
+    > 原因：使用的普通用户没有操作这些文件夹的权限 
+
+    > 解决：用root帐号赋予权限就可以了 
+
+22. 没有该用户，或许你是以root运行的 No that user
+
+   ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/29.png)
+ 
+    > 解决：cd /etc/profile.d 
+
+    > vim zzjumpserver.sh 
+
+   ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/30.png)
+
+`#!/bin/bash `
+
+`export LANG='zh_CN.UTF-8' `
+
+`if ["$USER" !=  "admin" ] && [ "$USER" != "root" ];then `
+        `python /opt/jumpserver/connect.py `
+        `if [ $USER == 'guanghongwei' ];then `
+            `echo `
+        `else `
+            `exit 3 `
+            `echo `
+        `fi `
+`fi `
+
+
+19. jumpserver如何更新代码
+ 
+    > cd /opt/jumpserver 
+
+    > git pul
