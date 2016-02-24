@@ -63,7 +63,7 @@
 
 6. Crypto，getStrongprime,HAVE_DECL_MPZ_POWM_SEC等错误
 
-  ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/21.png)
+  ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/22.png)
 
   ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/31.png)
 
@@ -401,7 +401,7 @@ which sudo查看sudo命令的路径是否为/usr/bin/sudo
 
     > ln -s /usr/local/bin/bash /bin/bash
 
-31.推送系统用户报错cp:/etc/sudoers: NO such file or directory ..
+31. 推送系统用户报错cp:/etc/sudoers: NO such file or directory ..
 
    ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/38.png)
 
@@ -409,7 +409,7 @@ which sudo查看sudo命令的路径是否为/usr/bin/sudo
 
     > 解决：ln -s /usr/local/etc/sudoers /etc/sudoers 
 
-32.SSH Error: Permission denied (publickey) 
+32. SSH Error: Permission denied (publickey) 
 
    ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/39.png)
 
