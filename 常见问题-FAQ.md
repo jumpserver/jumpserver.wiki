@@ -8,7 +8,7 @@
 
    ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/0.png)
 
-   > 在系统用户列表,点击系统用户名称，查看系统用户详情，**把鼠标放到失败按钮上**，会看到失败的原因，如下图
+   > 在系统用户列表,点击系统用户名称，查看系统用户详情，**把鼠标放到失败按钮上或点击**，会看到失败的原因，如下图
 
    ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/1.png)
 
