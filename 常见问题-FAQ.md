@@ -98,3 +98,73 @@
     > 解决：授权规则里添加 admin，如下图
 
   ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/10.png)
+
+9. 运行run_websocket.py 结果,报错 django.db.utils.OperationalError: (1045, &quot;Access denied for user &#039;jumpserver&#039;@&#039;127.0.0.1&#039; (using password: YES)&quot;) 
+
+    > 原因： 通常是配置信息不对
+
+    > 解决：先查检 mysql -ujumpserver -p -h 127.0.0.1 正常登录 ，再查检一下jumpserver.conf 配置文件中[db]部分信息是否正确 
+
+10. 安装完成后，使用admin登陆,输入正确密码点击登陆还是停留在登陆页面，也不提示用户名密码失败。若估计输入错误的用户名密码就会提示密码错误 
+
+    > 原因：IE浏览器不兼容，兼容问题
+
+    > 解决：换成Chrome、火狐、360要用极速模式 
+
+11. cd jumpserver/install &amp;&amp; pip install -r requirements.txt  安装报错 
+
+   ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/11.png)
+
+    > 原因：可能被墙了
+
+    > 解决：pip install -r requirements.txt 多尝试几次
+
+12. web terminal 链接空白 如图 
+
+  ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/12.png)
+
+    > 原因：cat /opt/jumpserver/jumpserver.conf 查看 [websocket]部分，端口是不是写在了下一行，如下图
+ 
+   ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/13.png)
+
+    > 解决：修改成 web_socket_host = 172.19.92.129:3000 
+
+13. 用户连接时候 包 python: can&#039;t open file &#039;/opt/jumpserver/connect.py&#039;: [Errno 2] No such file or directory 
+
+    > 原因：安装文件,不是放在/opt/jumpserver下面，不想放这目录下
+
+    > 解决：修改 /etc/profile.d/zzjumpserver.sh 中的connect.py路径
+
+   ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/14.png)
+
+14.web terminal 无法连接上
+
+   ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/15.png)
+
+    > 1）原因：数据库超时 
+
+    > 解决：这是Django的一个BUG，官方修改意见，修改django相关代码来解决. 
+
+    > cd /usr/lib/python2.6/site-packages/django/db/backends 
+
+    > vim __init__.py  在122行处修改
+ 
+    > if self.connection is None or not self.is_usable(): 
+
+    > 注：红色为修改部分 
+
+    > #如果修改django相关代码没解决，在参考以下这个方法 
+
+    > 解决：需要把数据库的timeout设置长些，如：wait_timeout            = 864000 
+
+    > mysql&gt;set global wait_timeout=864000; 
+
+    > 然后修改：vim /etc/my.cnf   重启一下服务 service mysqld restart 
+
+    > [mysqld] 
+
+    > wait_timeout            = 864000 
+
+    > interactive_timeout  = 864000 
+
+    > 2）原因：Websocket: session_key: 这个后面是空的 
