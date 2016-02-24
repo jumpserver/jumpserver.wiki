@@ -142,7 +142,9 @@
    ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/15.png)
 
 
-    > 1)原因：数据库超时 
+    > 原因：数据库超时 如下图
+
+   ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/16.png)
 
     > 解决：这是Django的一个BUG，官方修改意见，修改django相关代码来解决. 
 
@@ -150,7 +152,7 @@
 
     > vim __init__.py  在122行处修改
  
-    > if self.connection is None or not self.is_usable(): 
+    > if self.connection is None or not self.is_usable():
 
     > 注：红色为修改部分 
 
