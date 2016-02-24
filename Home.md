@@ -1,12 +1,12 @@
-## 中文指南
+### 使用 Jumpserver
 
-* [概览](./概览 Overview)
-* [名词解释](./名词解释 Term Explain)
-* [常见问题](./常见问题 FAQ)
-* [快速安装](./快速安装 Quick Install)
-* [快速开始](./快速开始 Quick Start)
-* [更新Log](./更新日志 Change Log)
+* Quick: [[安装|Quick:Install]]，[[开始|Quick:Start]]
+* Change：[[日志|Change:Log ]]，[[概览|Change:Overview]]
+* FAQ:  [常见](./ FAQ),  [名词](./名词解释 Term Explain)
 * 开发者
 * 联系我们
 
-## English Guide
+
+### 部署 Jumpserver
+
+* Diagram：[[安装|Diagram：Install]]，[[使用|Diagram：Use]]
