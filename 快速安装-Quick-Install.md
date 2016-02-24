@@ -1,7 +1,8 @@
 快速安装
 ------
 
-> 建议使用 centos 6 mini环境快速安装，安装过一些软件后，其中可能会安装一些不兼容的python库，如pycrypto, django, 会影响快速安装
+#### 建议
+	使用 centos 6 mini环境快速安装，安装过一些软件后，其中可能会安装一些不兼容的python库，如pycrypto, django, 会影响快速安装
 
 ####环境
 	CentOS 6.x x86_64 mini
