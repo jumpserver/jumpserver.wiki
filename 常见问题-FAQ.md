@@ -137,11 +137,12 @@
 
    ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/14.png)
 
-14.web terminal 无法连接上
+14. web terminal 无法连接上
 
    ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/15.png)
 
-    > 1）原因：数据库超时 
+
+    > 1)原因：数据库超时 
 
     > 解决：这是Django的一个BUG，官方修改意见，修改django相关代码来解决. 
 
@@ -153,7 +154,7 @@
 
     > 注：红色为修改部分 
 
-    > #如果修改django相关代码没解决，在参考以下这个方法 
+    > 如果修改django相关代码没解决，在参考以下这个方法 
 
     > 解决：需要把数据库的timeout设置长些，如：wait_timeout            = 864000 
 
@@ -167,4 +168,4 @@
 
     > interactive_timeout  = 864000 
 
-    > 2）原因：Websocket: session_key: 这个后面是空的 
+    > 2)原因：Websocket: session_key: 这个后面是空的 
