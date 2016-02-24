@@ -98,17 +98,3 @@
     > 解决：授权规则里添加 admin，如下图
 
   ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/10.png)
-
-
-9.运行run_websocket.py 结果,报错
-
-    > 解决：如果 mysql -ujumpserver -p -h 127.0.0.1 正常登录 请查检一下jumpserver.conf 配置文件中[db]部分信息是否正确 
-
-
-10.安装完成后，使用admin登陆,输入正确密码点击登陆还是停留在登陆页面，也不提示用户名密码失败。若估计输入错误的用户名密码就会提示密码错误 
-
-    > 解决：IE浏览器不兼容，换成Chrome、火狐、360要用极速模式 
-
-11.cd jumpserver/install &amp;&amp; pip install -r requirements.txt  安装报错 
-
-
