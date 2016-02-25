@@ -19,7 +19,7 @@
 
    >  解决：查检你的管理帐号设置的正确，管理帐号是后端服务器真实存在的，再重新推送。如下图
 
-   ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/3.jpg)
+   ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/3.png)
 
 
 3. 安装时或加用户发送邮件发送失败
@@ -346,7 +346,7 @@ which sudo查看sudo命令的路径是否为/usr/bin/sudo
 
     > vim /etc/passwd 修改用户的shell为bash 
 
-    > dev:x:1002:1001::/home/dev:/bin/bash 
+    > `dev:x:1002:1001::/home/dev:/bin/bash` 
 
 27. 输入g没有显示组  
 
