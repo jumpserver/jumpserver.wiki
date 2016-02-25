@@ -1,4 +1,4 @@
-快速安装
+CentOS、RHEL 或 Fedora
 ------
 
 #### 建议
