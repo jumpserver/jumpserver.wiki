@@ -1,4 +1,4 @@
-CentOS、RHEL 或 Fedora
+CentOS/RHEL/Fedora
 ------
 
 #### 建议
