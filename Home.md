@@ -5,7 +5,7 @@
 * [[概览]]
 * [[名词解释]]
 * [[常见问题]]
-* 安装基于:[[RedHat|基于 RedHat 的系统]]，[[Debian|基于 Debian 的系统]]
+* 安装基于：[[RedHat|基于 RedHat 的系统]]，[[Debian|基于 Debian 的系统]]
 * [[Quick Start]]
 * [[安装图解]]
 * [[应用图解]]
