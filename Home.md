@@ -15,4 +15,8 @@
 * [[代码风格]]
 * [[目录结构]]
 
+### 链接
+
+* [更新日志](https://github.com/jumpserver/static/blob/master/wiki/changelog/CHANGELOG.md)
+
 ## English Guide
