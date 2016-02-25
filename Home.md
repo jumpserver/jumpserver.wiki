@@ -1,14 +1,16 @@
-
 ## 中文指南
-### 安装部署 Jumpserver
-* Overview：[[概览|Overview 概览]]
-* FAQ：[[应用|FAQ: 应用 (安装 部署)]]，[[名词|FAQ: 名词解释]]
-* [[Quick Install]]
+
+### 安装部署
+
+* [[概览]]
+* [[名词解释]]
+* [[常见问题]]
+* 快速安装：[[RedHat|基于 RedHat 的系统]]，[[Debian|基于 Debian 的系统]]
 * [[Quick Start]]
 * [[安装图解]]
 * [[应用图解]]
 
-### 参与 Jumpserver 开发
+### 参与开发
 
 * [[代码风格]]
 * [[目录结构]]
