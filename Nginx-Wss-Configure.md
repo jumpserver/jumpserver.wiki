@@ -15,13 +15,15 @@
 
    > default_type  application/octet-stream;
 
-   > log_format jumpserver '$host $remote_addr - $remote_user [$time_local] "$request"
+   > log_format  jumpserver  '$host $remote_addr - $remote_user [$time_local] 
 
-   >                        $status $upstream_status $body_bytes_sent "$http_referer"
+   >                        "$request" $status $upstream_status $body_bytes_sent
 
-   >                       "$http_user_agent" "$http_x_forwarded_for" $ssl_protocol
+   >                        "$http_referer" "$http_user_agent" "$http_x_forwarded_for"
 
-   >                        $ssl_cipher $upstream_addr $request_time $upstream_response_time'; 
+   >                         $ssl_protocol $ssl_cipher $upstream_addr $request_time
+
+   >                         $upstream_response_time'; 
 
    > server {
 
@@ -70,7 +72,7 @@
 
    > location = /favicon.ico {
 
-   >     log_not_found off;
+   >log_not_found off;
 
    > }
 
