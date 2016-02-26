@@ -15,13 +15,13 @@
 
     `default_type  application/octet-stream;`
 
-`log_format jumpserver`   `'$host $remote_addr - $remote_user [$time_local] "$request"`
+`log_format jumpserver` `'$host $remote_addr - $remote_user [$time_local] "$request"`
 
-                         `$status $upstream_status $body_bytes_sent "$http_referer"`
+                       `$status $upstream_status $body_bytes_sent "$http_referer"`
 
-                        `"$http_user_agent" "$http_x_forwarded_for" $ssl_protocol $ssl_cipher`
+                      `"$http_user_agent" "$http_x_forwarded_for" $ssl_protocol`
 
-                         `$upstream_addr $request_time $upstream_response_time'; `
+                      `$ssl_cipher $upstream_addr $request_time $upstream_response_time'; `
 
 `server {`
 
