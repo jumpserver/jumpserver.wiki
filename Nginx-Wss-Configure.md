@@ -1,3 +1,5 @@
+* 需要修改 Nginx 配置文件中的xxxxxxxxx 部分
+
    > user    nginx;
 
    > worker_processes        1;
