@@ -10,6 +10,11 @@
 * [[安装图解]]
 * [[应用图解]]
 
+### 拓展配置
+
+* Nginx：[[Http|Nginx:ws-Configure]]，[[Https|Nginx:wss-Configure]]
+* [[软件包依赖]]
+
 #### 参与开发
 
 * [[代码风格]]
