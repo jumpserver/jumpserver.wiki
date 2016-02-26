@@ -15,7 +15,7 @@
 
     `default_type  application/octet-stream;`
 
-`log_format jumpserver   '$host $remote_addr - $remote_user [$time_local] "$request"`
+`log_format jumpserver`   `'$host $remote_addr - $remote_user [$time_local] "$request"`
 
                          `$status $upstream_status $body_bytes_sent "$http_referer"`
 
