@@ -12,7 +12,7 @@
 
 ### 拓展配置
 
-* Nginx：[[Http|Nginx:ws-Configure]]，[[Https|Nginx:wss-Configure]]
+* Nginx：[[HTTP|Nginx:ws-Configure]]，[[HTTPS|Nginx:wss-Configure]]
 * [[软件包依赖]]
 
 #### 参与开发
