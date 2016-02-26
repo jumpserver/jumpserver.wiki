@@ -1,4 +1,4 @@
-### Nginx Wss Configure 
+### Nginx wss Configure 
 
 * 需要修改 Nginx 配置文件中的xxxxxxxxx 部分
 
