@@ -18,13 +18,17 @@
 
 ##### 4. 执行安装脚本 
 
-   > cd jumpserver/install && pip install -r requirements.txt
+   > cd jumpserver/install
 
    > python install.py
 
+注：最小化安装可能没有装python，请执行 apt-get install python
+
 ##### 注：安弹出输入数据密码对话框时，别输入直接回车就行
 
-##### 注意
+
+
+##### 注意:
 
 	1.  根据提示输入相关信息，完成安装，完成安装后，请访问web，继续查看后续文档
  
