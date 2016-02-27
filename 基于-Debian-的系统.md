@@ -22,9 +22,11 @@
 
    > python install.py
 
-注：最小化安装可能没有装python，请执行 apt-get install python
+注：
 
-##### 注：安弹出输入数据密码对话框时，别输入直接回车就行
+    1.最小化安装环境可能没有装python，请执行 apt-get install python
+
+    2.安弹出输入数据库密码对话框时，别输入，直接回车就行
 
 
 
