@@ -1,4 +1,4 @@
-## Debian/Ubuntu 系统
+## Debian/Ubuntu
 
 ##### 1. 更新源
 
