@@ -1,69 +1,39 @@
-一、环境 
+## Debian/Ubuntu 系统
 
-debian，ubuntu 系统
+##### 1. 更新源
 
-二、安装依赖
+   >  apt-get update
 
-apt-get install vim git python-pip libmysqlclient-dev gcc automake autoconf python-dev sshpass lrzsz python-mysqldb
+注：Debian 8.2 需要更换更新源,注释掉官方源，可以添加国内源，在update
 
-注：如果报没有找安装包，请添加系统更新源
+##### 2. 安装依赖
 
-三、 下载jumpserver 
+   > apt-get install git
 
-cd /opt 
+##### 3. 下载jumpserver 
 
-git clone https://github.com/ibuler/jumpserver.git
+   > cd /opt 
 
-四、 执行快速安装脚本 
+   > git clone https://github.com/jumpserver/jumpserver.git
 
-cd jumpserver/install && pip install -r requirements.txt
+##### 4. 执行安装脚本 
 
-五、修改安装脚本
+   > cd jumpserver/install && pip install -r requirements.txt
 
-vim install.py
+   > python install.py
 
-......
+##### 注：安弹出输入数据密码对话框时，别输入直接回车就行
 
-......
+##### 注意
 
-    #@staticmethod
-
-    #def _rpm_repo():
-
-        color_print('开始安装epel源', 'green')
-
-        bash('yum -y install epel-release')
-
-    @staticmethod
-
-    def _depend_rpm():
-
-        color_print('开始安装依赖rpm包', 'green')
-
-        bash('apt-get -y install git python-pip libmysqlclient-dev gcc automake autoconf python-dev vim sshpass')
-
-.......
-
-六、安装
-
-python install.py
+	1.  根据提示输入相关信息，完成安装，完成安装后，请访问web，继续查看后续文档
  
-注：debian，ubuntu系统上安装完成最后会出现服务启动失败 
+	2. 如果启动失败，请返回上层目录，手动运行 ./service.sh restart启动
 
-1）根据提示输入相关信息，完成安装，完成安装后，请访问web，继续查看后续文档 
-
-2）如果启动失败，请返回上层目录，手动运行 ./service.sh start启动 
-
-3）如果./service.sh start启动失败 
-
-请进入jumpserver目录，手动运行
+	3. 默认账号密码 admin 5Lov@wife
  
-python manage.py runserver 0.0.0.0:80 
+##### 注意：Client端（后端服务器）无需安装，环境要求满足以下条件
 
-python run_websocket.py 
+	1. 后端服务器需要有python、sudo环境才能使用推送用户，批量命令等功能
 
-4）如果启动失败，可能是由于 80端口和3000端口已经被占用，或者数据库账号密码不对，请检查
-
-七、运行crontab，定期处理失效连接，定期更新资产信息 
-
-cd .. && python manage.py crontab add
+	2. 后端服务器如果开启了selinux，请安装 libselinux-python
