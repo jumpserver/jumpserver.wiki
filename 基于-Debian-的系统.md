@@ -8,11 +8,11 @@
 
        1. Debian 8.2 需要更换更新源,注释掉官方源，可以添加国内源，在update
 
-##### 2. 安装依赖
+##### 2. 安装git
 
    > apt-get install git -y
 
-##### 3. 下载jumpserver 
+##### 3. 下载jumpserver
 
    > cd /opt 
 
