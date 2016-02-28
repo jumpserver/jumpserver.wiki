@@ -2,7 +2,7 @@
 
 ##### 1. 安装git
 
-   > yum install git -y 
+   > yum -y install git
 
 ##### 2. 下载jumpserver
 
