@@ -10,7 +10,7 @@
 
 ##### 2. 安装git
 
-   > apt-get install git -y
+   > apt-get -y install git
 
 ##### 3. 下载jumpserver
 
