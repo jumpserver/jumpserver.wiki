@@ -2,9 +2,7 @@
 
 ##### 1. 安装git
 
-   > yum install git -y
- 
-   > yum -y install git python-pip mysql-devel gcc automake autoconf python-devel vim sshpass lrzsz readline-devel
+   > yum install git lrzsz readline-devel -y 
 
 ##### 2. 下载jumpserver
 
