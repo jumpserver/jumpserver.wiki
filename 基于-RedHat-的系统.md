@@ -1,4 +1,4 @@
-## CentOS/RHEL/Fedora
+## Redhat/Centos/Fedora
 
 ##### 1. 安装git
 
