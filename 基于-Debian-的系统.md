@@ -10,7 +10,7 @@
 
 ##### 2. 安装依赖
 
-   > apt-get install git
+   > apt-get install git -y
 
 ##### 3. 下载jumpserver 
 
@@ -28,7 +28,7 @@
 
         1. 最小化安装环境可能没有装python，请执行 apt-get install python
 
-        2. 安弹出输入数据库密码对话框时，别输入，直接回车就行
+        2. 安装过程中要求输入数据库密码时，直接回车就行
 
         3. 完成安装后，请访问web，继续查看后续文档
  
