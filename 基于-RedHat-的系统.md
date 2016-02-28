@@ -2,7 +2,7 @@
 
 ##### 1. 安装git
 
-   > yum install git lrzsz readline-devel -y 
+   > yum install git -y 
 
 ##### 2. 下载jumpserver
 
