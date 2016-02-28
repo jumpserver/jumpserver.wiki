@@ -1,37 +1,22 @@
 ## CentOS/RHEL/Fedora
 
-#### 建议
-	使用 centos 6 mini环境快速安装，安装过一些软件后，其中可能会安装一些不兼容的python库，
+##### 1. 安装git
 
-    如pycrypto, django, 会影响快速安装
-
-####环境
-	CentOS 6.x x86_64 mini
-	iptables stop
-	selinux disable
-	
-####开始
-**1. 安装依赖rpm**
-
-> yum -y install epel-release
+   > yum install git -y
  
-> yum -y install git python-pip mysql-devel gcc automake autoconf python-devel vim sshpass lrzsz readline-devel
+   > yum -y install git python-pip mysql-devel gcc automake autoconf python-devel vim sshpass lrzsz readline-devel
 
-**2. 下载jumpserver**
+##### 2. 下载jumpserver
 
-> cd /opt
-	
-> git clone https://github.com/jumpserver/jumpserver.git
+   > cd /opt 
 
-**3. 执行快速安装脚本**
+   > git clone https://github.com/jumpserver/jumpserver.git
 
-<!--> wget https://bootstrap.pypa.io/ez_setup.py -O - | python
->
-> pip install --upgrade pip -->
+##### 3. 执行安装脚本 
 
-> cd jumpserver/install && pip install -r requirements.txt
-> 
-> python install.py
+   > cd jumpserver/install
+
+   > python install.py
 
 **注:**
 
@@ -46,7 +31,7 @@
         5. 默认账号密码 admin 5Lov@wife
  
  
-#### 5. 客户端（后端服务器）无需安装agent，环境只要满足以下条件
+#### 4. 客户端（后端服务器）无需安装agent，环境只要满足以下条件
 
         1. 后端服务器需要有python、sudo环境，
 
