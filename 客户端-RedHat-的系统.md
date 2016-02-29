@@ -91,6 +91,7 @@
     -r--r-----. 1 root root 3333 Feb 29 09:45 /etc/sudoers
 
 **注:**
+
     1.1 centos 系统版本 < 6.0，推送系统用户，会报错：visudo:command not found
 
     1.2 安装了其它软件（如devtoolset）会修改PATH 导致sudo命令的路径不是/usr/bin/sudo
@@ -98,4 +99,6 @@
 
         2. 后端服务器如果开启了selinux，请安装 libselinux-python
 
-**注:** 如果环境不满足以上条件，会导致推送系统用户，批量执行命令等功能失败
+**注:** 
+
+如果环境不满足以上条件，会导致推送系统用户，批量执行命令等功能失败
