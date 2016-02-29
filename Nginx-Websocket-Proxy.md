@@ -131,3 +131,19 @@
    >    rewrite ^/(.*) https://xxxxxxxxx/$1 permanent;
 
    >    }
+
+* 需要修改 jumpserver.conf 配置文件中的websocket_url 部分 ws改成wss
+
+[base]
+
+url = http://192.168.20.151
+
+websocket_url = wss://192.168.20.151
+
+key = 3gh1wukrxq235tab
+
+ip = 127.0.0.1
+
+port = 3000
+
+log = debug
