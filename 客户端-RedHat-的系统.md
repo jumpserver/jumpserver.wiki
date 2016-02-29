@@ -4,33 +4,33 @@
 
 ##### CentOS6.5
 
-    [root@CentOS6.5 ~]# which sudo
+    [root@CentOS ~]# which sudo
 
     /usr/bin/sudo
 
-    [root@CentOS6.5 ~]# which su
+    [root@CentOS ~]# which su
 
     /bin/su
 
-    [root@CentOS6.5 ~]# which visudo
+    [root@CentOS ~]# which visudo
 
     /usr/sbin/visudo
 
-    [root@CentOS6.5 ~]# which python
+    [root@CentOS ~]# which python
 
     /usr/bin/python
 
-    [root@CentOS6.5 ~]# ls -l /etc/sudoers
+    [root@CentOS ~]# ls -l /etc/sudoers
 
     -r--r-----. 1 root root 4082 Feb 29 17:44 /etc/sudoers
 
 ##### CentOS7.0
 
-    [root@CentOS7.0 ~]# which sudo
+    [root@CentOS ~]# which sudo
 
     /usr/bin/sudo
 
-    [root@CentOS7.0 ~]# which su
+    [root@CentOS ~]# which su
 
     /usr/bin/su
 
@@ -38,21 +38,21 @@
 
     /usr/sbin/visudo
 
-    [root@CentOS7.0 ~]# which python
+    [root@CentOS ~]# which python
 
     /usr/bin/python
 
-    [root@CentOS7.0 ~]# ls -l /etc/sudoers
+    [root@CentOS ~]# ls -l /etc/sudoers
 
     -r--r-----. 1 root root 4080 Feb 29 04:44 /etc/sudoers
 
 ##### RedHat6.5
 
-    [root@RedHat6.5 ~]# which sudo
+    [root@RedHat ~]# which sudo
 
     /usr/bin/sudo
 
-    [root@RedHat6.5 ~]# which su
+    [root@RedHat ~]# which su
 
     /bin/su
 
@@ -60,33 +60,33 @@
 
     /usr/sbin/visudo
 
-    [root@RedHat6.5 ~]# which python
+    [root@RedHat ~]# which python
 
     /usr/bin/python
 
-    [root@RedHat6.5 ~]# ls -l /etc/sudoers
+    [root@RedHat ~]# ls -l /etc/sudoers
 
     -r--r-----. 1 root root 4082 Feb 29 17:44 /etc/sudoers
 
 ##### Fedora23
 
-    [root@Fedora23 ~]# which sudo
+    [root@Fedora ~]# which sudo
 
     /usr/bin/sudo
 
-    [root@Fedora23 ~]# which su
+    [root@Fedora ~]# which su
 
     /usr/bin/su
 
-    [root@Fedora23 ~]# which visudo
+    [root@Fedora ~]# which visudo
 
     /usr/sbin/visudo
 
-    [root@Fedora23 ~]# which python
+    [root@Fedora ~]# which python
 
     /usr/bin/python
 
-    [root@Fedora23 ~]# ls -l /etc/sudoers
+    [root@Fedora ~]# ls -l /etc/sudoers
 
     -r--r-----. 1 root root 3333 Feb 29 09:45 /etc/sudoers
 
