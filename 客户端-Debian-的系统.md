@@ -56,6 +56,10 @@
 
     /usr/bin/python
 
+    root@debian:~# ls -l /etc/sudoers
+
+    -r--r----- 1 root root 749 Feb 28 21:21 /etc/sudoers
+
 **注:**
 
      1. 后端服务器需要有python,sudo 环境,
