@@ -92,8 +92,8 @@
 
 **注:**
     1.1 centos 系统版本 < 6.0，推送系统用户，会报错：visudo:command not found
-    1.2 安装了其它软件（如devtoolset）会修改PATH 导致sudo命令的路径不是/usr/bin/sudo
 
+    1.2 安装了其它软件（如devtoolset）会修改PATH 导致sudo命令的路径不是/usr/bin/sudo
 
 
         2. 后端服务器如果开启了selinux，请安装 libselinux-python
