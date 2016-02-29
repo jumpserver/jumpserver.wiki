@@ -1,6 +1,6 @@
 ## 客户端(后端服务器) 无需安装agent
 
-环境要满足以下条件:which 查看
+环境要满足以下条件
 
 ##### FreeBSD 10.2
 
@@ -45,9 +45,7 @@
 
 **注:**
 
-     1. 后端服务器需要有python,sudo 环境,
-
-     2. 跟which 查看路径是否一样
+     1. 后端服务器需要有python,sudo 环境
 
      3. 后端服务器如果开启了selinux，请安装 libselinux-python
 
