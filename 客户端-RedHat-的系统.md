@@ -34,7 +34,7 @@
 
     /usr/bin/su
 
-    [root@CentOS7.0 ~]# which visudo
+    [root@CentOS ~]# which visudo
 
     /usr/sbin/visudo
 
@@ -56,7 +56,7 @@
 
     /bin/su
 
-    [root@RedHat6.5 ~]# which visudo
+    [root@RedHat ~]# which visudo
 
     /usr/sbin/visudo
 
