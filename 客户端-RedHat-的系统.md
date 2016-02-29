@@ -2,7 +2,7 @@
 
 环境要满足以下条件:which 查看
 
-##### CentOS6.5
+##### CentOS 6.5
 
     [root@CentOS ~]# which sudo
 
@@ -24,7 +24,7 @@
 
     -r--r-----. 1 root root 4082 Feb 29 17:44 /etc/sudoers
 
-##### CentOS7.0
+##### CentOS 7.0
 
     [root@CentOS ~]# which sudo
 
@@ -46,7 +46,7 @@
 
     -r--r-----. 1 root root 4080 Feb 29 04:44 /etc/sudoers
 
-##### RedHat6.5
+##### RedHat 6.5
 
     [root@RedHat ~]# which sudo
 
@@ -68,7 +68,7 @@
 
     -r--r-----. 1 root root 4082 Feb 29 17:44 /etc/sudoers
 
-##### Fedora23
+##### Fedora 23
 
     [root@Fedora ~]# which sudo
 
