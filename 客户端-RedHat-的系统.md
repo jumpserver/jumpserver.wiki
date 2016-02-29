@@ -98,6 +98,6 @@
 
      3. 后端服务器如果开启了selinux，请安装 libselinux-python,
 
-     其中ReHat6.5、Fedora23 需要执行yum -y install libselinux-python
+     其中ReHat6.5、Fedora23 需要执行 yum -y install libselinux-python
 
 如果环境不满足以上条件，会导致推送系统用户，批量执行命令等功能失败
