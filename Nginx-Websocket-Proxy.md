@@ -132,7 +132,7 @@
 
    >    }
 
-* 需要修改 jumpserver.conf 配置文件中的websocket_url 部分 ws改成wss
+* 需要修改 jumpserver.conf 配置文件中的[base]部分
 
    > [base]
 
@@ -144,7 +144,7 @@
 
    > ip = 127.0.0.1
 
-   > port = 3000
+   > port = **3000**
 
    > log = debug
 
