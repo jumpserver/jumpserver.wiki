@@ -100,4 +100,4 @@
 
      其中ReHat6.5、Fedora23 需要执行 yum -y install libselinux-python
 
-如果环境不满足以上条件，会导致jumpserver在推送系统用户、批量执行命令等功能失败
+如果系统环境不满足以上条件（包括其它版本系统），会导致jumpserver在推送系统用户、批量执行命令等功能失败
