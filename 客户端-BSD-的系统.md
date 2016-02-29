@@ -6,16 +6,21 @@
 
 1. 更新
 
-      portsnap fetch extract  //第一次运行
+        portsnap fetch extract  //第一次运行
 
-      portsnap fetch update  //以后都运行
+        portsnap fetch update  //以后都运行
 
-2.安装bash
+2. 安装bash
 
         [root@FreeBSD ~]#cd /usr/ports/shells/bash
 
-        [root@FreeBSD /usr/ports/shells/bash]#make install clean
+        [root@FreeBSD /usr/ports/shells/bash]#make install clean  
 
+        [root@FreeBSD /usr/ports/shells/bash]#chsh -s /usr/local/bin/bash
+
+        [root@FreeBSD /usr/ports/shells/bash]#ln -sv /usr/local/bin/bash /bin/bash
+
+        /bin/bash -> /usr/local/bin/bash
 
 3. 安装sudo
         [root@FreeBSD ~]# cd /usr/ports/security/sudo
@@ -37,9 +42,6 @@
         [root@FreeBSD /usr/ports/lang/python27]# ln -sv /usr/local/bin/python2.7 /usr/bin/python
 
         /usr/bin/python -> /usr/local/bin/python2.7
-
-
-
 
 **注:**
 
