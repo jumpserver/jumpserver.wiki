@@ -20,7 +20,9 @@
 
     -r--r----- 1 root root 825 Feb 29 11:51 /etc/sudoers
 
-**注：** 最小化安装，默认安装python版本是3
+**注：** 
+  
+    最小化安装，默认安装python版本是3
 
     1. apt-get update
 
