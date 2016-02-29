@@ -92,13 +92,10 @@
 
 **注:**
 
-    1.1 centos 系统版本 < 6.0，推送系统用户，会报错：visudo:command not found
+     1. 后端服务器需要有python,sudo 环境,
 
-    1.2 安装了其它软件（如devtoolset）会修改PATH 导致sudo命令的路径不是/usr/bin/sudo
+     2. 跟which 查看路径是否一样
 
-
-        2. 后端服务器如果开启了selinux，请安装 libselinux-python
-
-**注:** 
+     3. 后端服务器如果开启了selinux，请安装 libselinux-python，其中ReHat6.5、Fedora23 需要执行yum -y install libselinux-python
 
 如果环境不满足以上条件，会导致推送系统用户，批量执行命令等功能失败
