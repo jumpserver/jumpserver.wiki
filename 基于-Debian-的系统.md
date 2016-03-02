@@ -1,6 +1,6 @@
 ## Debian/Ubuntu
 
-##### 1. 更新
+##### 1. 更新软件源
 
    >  apt-get update
 
