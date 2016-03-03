@@ -136,9 +136,9 @@
 
    > [base]
 
-   > url = http://www.jumpserver.org
+   > url = http://xxxxxxxxx
 
-   > websocket_url = wss://www.jumpserver.org
+   > websocket_url = wss://xxxxxxxxx
 
    > key = 3gh1wukrxq235tab
 
