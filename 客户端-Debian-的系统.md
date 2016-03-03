@@ -1,6 +1,6 @@
 ## 客户端(后端服务器) 无需安装agent
 
-环境要满足以下条件:which 查看
+Debian/Ubuntu 环境要满足以下条件:which 查看
 
 ##### Ubuntu 15.10
 
