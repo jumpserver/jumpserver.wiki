@@ -1,8 +1,8 @@
 ## Redhat/Centos/Fedora
 
-##### 1. 安装git
+##### 1. 安装依赖
 
-   > yum -y install git
+   > yum -y install git python-devel
 
 ##### 2. 下载jumpserver
 
@@ -13,6 +13,8 @@
 ##### 3. 执行安装脚本 
 
    > cd jumpserver/install
+
+   > pip install -r requirements.txt
 
    > python install.py
 
