@@ -1,5 +1,7 @@
 ## Redhat/Centos/Fedora
 
+#####安装方法适用于版本：v0.3.0
+
 ##### 1. 安装依赖
 
    > yum -y install git python-devel
