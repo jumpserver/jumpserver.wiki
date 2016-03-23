@@ -6,7 +6,7 @@
 
 ##### 2. 下载jumpserver
 
-   > cd /opt 
+   > cd /opt     ## 不要安装到/root等目录
 
    > git clone https://github.com/jumpserver/jumpserver.git
 
@@ -14,7 +14,6 @@
 
    > cd jumpserver/install
 
-   > pip install -r requirements.txt
 
    > python install.py
 
