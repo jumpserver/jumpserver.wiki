@@ -1,5 +1,7 @@
 ## Debian/Ubuntu
 
+#####安装适用于版本：v0.3.1
+
 ##### 1. 更新软件源
 
    >  apt-get update
