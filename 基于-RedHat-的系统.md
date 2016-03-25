@@ -21,6 +21,10 @@
 
    > python install.py
 
+##### 4.运行crontab，定期处理失效连接，定期更新资产信息
+ 
+   > cd .. && python manage.py crontab add 
+
 **注:**
 
 
