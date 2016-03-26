@@ -1,6 +1,7 @@
-### Nginx wss Configure 
+## Nginx wss Configur
 
-####适用于版本：v0.3.1
+##### 配置适用于版本：v0.3.1
+
 
 * 需要修改 Nginx 配置文件中的xxxxxxxxx 部分
 
