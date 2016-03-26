@@ -138,8 +138,6 @@
 
    > url = http://xxxxxxxxx
 
-   > websocket_url = wss://xxxxxxxxx
-
    > key = 3gh1wukrxq235tab
 
    > ip = 127.0.0.1
