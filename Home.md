@@ -25,5 +25,6 @@
 #### 链接
 
 * [更新日志](https://github.com/jumpserver/static/blob/master/wiki/changelog/CHANGELOG.md)
+* [意见反馈](https://github.com/jumpserver/jumpserver/issues)
 
 ## English Guide
