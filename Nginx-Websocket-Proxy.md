@@ -24,7 +24,7 @@ http {
      default_type  application/octet-stream;
 
 
-log_format liuzheng '$host $remote_addr - $remote_user [$time_local] "$request" 
+log_format jumpserver '$host $remote_addr - $remote_user [$time_local] "$request" 
 		     $status $upstream_status $body_bytes_sent "$http_referer" 
 		    "$http_user_agent" "$http_x_forwarded_for" $ssl_protocol 
 		    $ssl_cipher $upstream_addr $request_time $upstream_response_time';
@@ -33,8 +33,8 @@ server {
   server_name YOUR_DOMAIN;
   server_name_in_redirect off;
 
-  access_log /var/log/nginx/liuzheng_access.log liuzheng;
-  error_log /var/log/nginx/liuzheng_error.log;
+  access_log /var/log/nginx/jumpserver_access.log jumpserver;
+  error_log /var/log/nginx/jumpserver_error.log;
 
 
   proxy_connect_timeout 300;
