@@ -102,23 +102,21 @@ server {
 
 
 * 需要修改 jumpserver.conf 配置文件中的[base]部分
+<pre><code>
+[base]
+url = http://JUMPSERVER_IP
+key = uxca4nkzetk08ww0
+ip = JUMPSERVER_HOST
+port = WS_PORT
+log = debug
 
-   > [base]
-
-   > url = http://JUMPSERVER_IP
-
-   > key = 3gh1wukrxq235tab
-
-   > ip = JUMPSERVER_HOST
-
-   > port = WS_PORT
-
-   > log = debug
-
-   > ...
-
-   > ...
-
+[db]
+host = 127.0.0.1
+port = 3306
+user = jumpserver
+...
+...
+</code></pre>
 * 请替换如下表格的关键字
 
 
