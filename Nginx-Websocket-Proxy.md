@@ -138,7 +138,7 @@
    >    }
 
 
-
+* 此配置会强制使用`https`
 * 请替换如下表格的关键字
 
 
@@ -149,7 +149,6 @@
 `YOUR_DOMAIN_KEY`  	| /etc/nginx/certs/example.key	| SSL证书的KEY文件
 `JUMPSERVER_IP`  	|192.168.20.137                                         | `Jumpserver`服务器IP
 
-* 此配置会强制使用`https`
 
 * 需要修改 jumpserver.conf 配置文件中的[base]部分
 
