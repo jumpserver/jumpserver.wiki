@@ -137,6 +137,20 @@
 
    >    }
 
+
+
+* 请替换如下表格的关键字
+
+
+关键字  		 		| 示例          					| 说明
+------------- 		| -------------					|-------
+`YOUR_DOMAIN`  		|  example.com 					| `Jumpserver`的域名
+`YOUR_DOMAIN_CRT`  	| /etc/nginx/certs/example.crt	| SSL证书的CRT文件
+`YOUR_DOMAIN_KEY`  	| /etc/nginx/certs/example.key	| SSL证书的KEY文件
+`JUMPSERVER_IP`  	|192.168.20.137                                         | `Jumpserver`服务器IP
+
+* 此配置会强制使用`https`
+
 * 需要修改 jumpserver.conf 配置文件中的[base]部分
 
    > [base]
@@ -147,7 +161,7 @@
 
    > ip = JUMPSERVER_HOST
 
-   > port = 3000
+   > port = WS_PORT
 
    > log = debug
 
@@ -160,10 +174,6 @@
 
 关键字  		 		| 示例          					| 说明
 ------------- 		| -------------					|-------
-`YOUR_DOMAIN`  		|  example.com 					| `Jumpserver`的域名
-`YOUR_DOMAIN_CRT`  	| /etc/nginx/certs/example.crt	| SSL证书的CRT文件
-`YOUR_DOMAIN_KEY`  	| /etc/nginx/certs/example.key	| SSL证书的KEY文件
 `JUMPSERVER_IP`  	|192.168.20.137                                         | `Jumpserver`服务器IP
-`JUMPSERVER_HOST`  	| 127.0.0.1						| `Jumpserver`服务器本地IP
-
-* 此配置会强制使用`https`
+`JUMPSERVER_HOST`  	| 127.0.0.1						| `Jumpserver`服务器IP
+`WS_PORT `  		| 3000							| websocket端口，`Jumpserver` 默认为3000
