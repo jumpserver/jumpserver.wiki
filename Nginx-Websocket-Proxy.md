@@ -163,7 +163,7 @@
 `YOUR_DOMAIN`  		|  example.com 					| `Jumpserver`的域名
 `YOUR_DOMAIN_CRT`  	| /etc/nginx/certs/example.crt	| SSL证书的CRT文件
 `YOUR_DOMAIN_KEY`  	| /etc/nginx/certs/example.key	| SSL证书的KEY文件
-`JUMPSERVER_IP`  	|192.168.20.137                                         | `Jumpserver`服务器IP，有2处
+`JUMPSERVER_IP`  	|192.168.20.137                                         | `Jumpserver`服务器IP
 `JUMPSERVER_HOST`  	| 127.0.0.1						| `Jumpserver`服务器本地IP
 
 * 此配置会强制使用`https`
