@@ -101,7 +101,9 @@ server {
 `JUMPSERVER_IP`  	|192.168.20.137                                         | `Jumpserver`服务器IP
 
 
+
 * 需要修改 jumpserver.conf 配置文件中的[base]部分
+
 <pre><code>
 [base]
 url = http://JUMPSERVER_IP
