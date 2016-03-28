@@ -1,9 +1,11 @@
 ## Nginx wss Configur
 
+跳板机是所有服务器的入口，所以，它的安全至关重要。因此，建议把Jumpserver搭建在内网环境中，并且加上SSL证书，保证数据传输的安全。
+
 ##### 配置适用于版本：v0.3.1
 
 
-* 需要修改 Nginx 配置文件中的xxxxxxxxx 部分
+* 示例如下
 
    > user    nginx;
 
@@ -36,13 +38,13 @@
 
    > listen 443;
 
-   > server_name xxxxx;
+   > server_name YOUR_DOMAIN;
 
    > server_name_in_redirect off;
 
-   > access_log /var/log/nginx/liuzheng_access.log jumpserver;
+   > access_log /var/log/nginx/jumpserver_access.log jumpserver;
 
-   > error_log /var/log/nginx/liuzheng_error.log;
+   > error_log /var/log/nginx/jumpserver_error.log;
 
    > proxy_connect_timeout 300;
 
@@ -61,11 +63,11 @@
 
    > ssl on;
 
-   > ssl_certificate /xxxxx.crt;
+   > ssl_certificate YOUR_DOMAIN_CRT;
 
-   > ssl_certificate_key /xxxxx.key;
+   > ssl_certificate_key YOUR_DOMAIN_KEY;
 
-   > ssl_client_certificate /xxxxx.crt;
+   > ssl_client_certificate YOUR_DOMAIN_CRT;
 
    > ssl_session_timeout 5m;
 
@@ -127,11 +129,11 @@
 
    >    listen 80;
 
-   >    server_name xxxxxxxxx;
+   >    server_name YOUR_DOMAIN;
 
    >    charset utf-8;
 
-   >    rewrite ^/(.*) https://xxxxxxxxx/$1 permanent;
+   >    rewrite ^/(.*) https://JUMPSERVER_IP/$1 permanent;
 
    >    }
 
@@ -139,11 +141,11 @@
 
    > [base]
 
-   > url = http://xxxxxxxxx
+   > url = http://JUMPSERVER_IP
 
    > key = 3gh1wukrxq235tab
 
-   > ip = 127.0.0.1
+   > ip = JUMPSERVER_HOST
 
    > port = 3000
 
@@ -152,3 +154,16 @@
    > ...
 
    > ...
+
+* 请替换如下表格的关键字
+
+
+关键字  		 		| 示例          					| 说明
+------------- 		| -------------					|-------
+`YOUR_DOMAIN`  		|  example.com 					| `Jumpserver`的域名
+`YOUR_DOMAIN_CRT`  	| /etc/nginx/certs/example.crt	| SSL证书的CRT文件
+`YOUR_DOMAIN_KEY`  	| /etc/nginx/certs/example.key	| SSL证书的KEY文件
+`JUMPSERVER_IP`  	|192.168.20.137                                         | `Jumpserver`服务器IP，有2处
+`JUMPSERVER_HOST`  	| 127.0.0.1						| `Jumpserver`服务器本地IP
+
+* 此配置会强制使用`https`
