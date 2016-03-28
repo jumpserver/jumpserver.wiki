@@ -174,5 +174,5 @@
 关键字  		 		| 示例          					| 说明
 ------------- 		| -------------					|-------
 `JUMPSERVER_IP`  	|192.168.20.137                                         | `Jumpserver`服务器IP
-`JUMPSERVER_HOST`  	| 127.0.0.1						| `Jumpserver`服务器IP
+`JUMPSERVER_HOST`  	| 127.0.0.1						| `Jumpserver`服务器本地IP
 `WS_PORT `  		| 3000							| websocket端口，`Jumpserver` 默认为3000
