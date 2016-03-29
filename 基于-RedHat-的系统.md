@@ -1,16 +1,14 @@
 ## Redhat/Centos/Fedora
 
-#####安装方法适用于版本：v0.3.0
+#####安装方法适用于版本：v0.3.1
 
-##### 1. 安装依赖
+##### 1. 安装git
 
-   > yum -y install epel-release
- 
-   > yum -y install git python-pip mysql-devel gcc automake autoconf python-devel vim sshpass lrzsz readline-devel 
+   > yum -y install git
 
 ##### 2. 下载jumpserver
 
-   > cd /opt     ## 不要安装到/root等目录
+   > cd /opt 
 
    > git clone https://github.com/jumpserver/jumpserver.git
 
@@ -18,12 +16,7 @@
 
    > cd jumpserver/install
 
-
    > python install.py
-
-##### 4.运行crontab，定期处理失效连接，定期更新资产信息
- 
-   > cd .. && python manage.py crontab add 
 
 **注:**
 
