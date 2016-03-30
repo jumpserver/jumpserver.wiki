@@ -25,6 +25,6 @@
 
         2. 完成安装后，请访问web，继续查看后续文档
  
-        3. 如果启动失败，请返回上层目录，手动运行 ./service.sh restart启动
+        3. 如果启动失败，请返回上层目录，手动运行 python run_server.py 或 ./service.sh restart启动
 
         4. 默认账号密码 admin 5Lov@wife
