@@ -20,6 +20,8 @@
 
    > git clone https://github.com/jumpserver/jumpserver.git
 
+   > 注：不要安装在/root等目录
+
 ##### 4. 执行安装脚本 
 
    > cd jumpserver/install
