@@ -61,7 +61,7 @@ server {
         log_not_found off;
     }
     location ^~ /ws/ {
-        proxy_pass http://localhost:3000/ws/;
+        proxy_pass http://localhost:8000/ws/;
         proxy_set_header X-Real-IP $remote_addr;
         proxy_set_header Host $host;
         proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
@@ -78,7 +78,7 @@ server {
         proxy_set_header X-Real-IP $remote_addr;
         proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
         proxy_set_header X-Forwarded-Proto $https;
-        proxy_pass http://127.0.0.1:3000;
+        proxy_pass http://127.0.0.1:8000;
       }
 }
 server {
@@ -109,7 +109,7 @@ server {
 url = http://JUMPSERVER_IP
 key = uxca4nkzetk08ww0
 ip = JUMPSERVER_HOST
-port = WS_PORT
+port = 8000
 log = debug
 
 [db]
@@ -127,4 +127,3 @@ user = jumpserver
 ------------- 		| -------------					|-------
 `JUMPSERVER_IP`  	|192.168.20.137                                         | `Jumpserver`服务器IP
 `JUMPSERVER_HOST`  	| 127.0.0.1						| `Jumpserver`服务器本地IP
-`WS_PORT `  		| 3000							| websocket端口，`Jumpserver` 默认为3000
