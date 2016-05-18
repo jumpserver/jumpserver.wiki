@@ -1,5 +1,7 @@
 ## 客户端(后端服务器) 无需安装agent
 
+#####适用于版本：v0.3.1-2
+
 Redhat/Centos/Fedora 环境要满足以下条件:which 查看
 
 ##### CentOS 6.5
