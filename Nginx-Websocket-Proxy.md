@@ -127,3 +127,4 @@ user = jumpserver
 ------------- 		| -------------					|-------
 `JUMPSERVER_IP`  	|192.168.20.137                                         | `Jumpserver`服务器IP
 `JUMPSERVER_HOST`  	| 127.0.0.1						| `Jumpserver`服务器本地IP
+`debug`  	        | warning						| 已线上使用日志应该改为warning
