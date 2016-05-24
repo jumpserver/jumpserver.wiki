@@ -93,12 +93,12 @@ server {
 * 请替换如下表格的关键字
 
 
-关键字  		 		| 示例          					| 说明
+关键字  		 	| 示例          					| 说明
 ------------- 		| -------------					|-------
-`YOUR_DOMAIN`  		|  example.com 					| `Jumpserver`的域名
-`YOUR_DOMAIN_CRT`  	| /etc/nginx/certs/example.crt	| SSL证书的CRT文件
-`YOUR_DOMAIN_KEY`  	| /etc/nginx/certs/example.key	| SSL证书的KEY文件
-`JUMPSERVER_IP`  	|192.168.20.137                                         | `Jumpserver`服务器IP
+ YOUR_DOMAIN  		|  example.com 					|  Jumpserver 的域名
+ YOUR_DOMAIN_CRT  	|  /etc/nginx/certs/example.crt	                |  SSL证书的CRT文件
+ YOUR_DOMAIN_KEY  	|  /etc/nginx/certs/example.key	                |  SSL证书的KEY文件
+ JUMPSERVER_IP  	|  192.168.20.137                               |  Jumpserver 服务器IP
 
 
 
@@ -123,8 +123,8 @@ user = jumpserver
 * 请替换如下表格的关键字
 
 
-关键字  		 		| 示例          					| 说明
-------------- 		| -------------					|-------
-`JUMPSERVER_IP`  	|192.168.20.137                                         | `Jumpserver`服务器IP
-`JUMPSERVER_HOST`  	| 127.0.0.1						| `Jumpserver`服务器本地IP
-`debug`  	        | warning						| 已线上使用日志级别应该改为warning
+关键字  		 	| 示例          					        | 说明
+------------- 		| -------------					        |-------
+ JUMPSERVER_IP  	| 192.168.20.137                                        |  Jumpserver 服务器IP
+ JUMPSERVER_HOST  	| 127.0.0.1						|  Jumpserver 服务器本地IP
+ debug  	        | warning						| 已线上使用日志级别应该改为warning
