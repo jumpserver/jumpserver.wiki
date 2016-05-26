@@ -1,5 +1,5 @@
 
-#####适用于版本：v0.3.0-2
+#####适用于版本：v0.3.1-2
 
 1. 查看日志
 
@@ -46,25 +46,15 @@
 
 	> 解决：vim /opt/jumpserver/jumpserver.conf 中 email_use_tls = False 将False改为True 
 
-
 4. service启动失败
 
 	> 请进入jumpserver目录，手动运行 
 
-	> python manage.py runserver 0.0.0.0:80
+	> ./service.sh restart
 
-	> python run_websocket.py 
+	> 注：如果启动失败端口是否被占用，默认端口是8000，web访问要加上:8000,可以vim jumpserver.conf  8000修改为80
 
-	> 注：如果启动失败，可能是由于 80端口和3000端口已经被占用，或者数据库账号密码不对，请检查
-
-5. 监控，websocket, web命令执行失败
-
-	> 他们会像运行的websocket服务发起请求，可能是websocket没有启动，可能是Jumpserver.conf中 websocket的地址不正确，
-
-	> 务必保证设置的地址用户可以访问到(映射或防火墙等), service.sh先关掉服务器，手动运行（见4), 查看websocket的console输出
-
-
-6. Crypto，getStrongprime,HAVE_DECL_MPZ_POWM_SEC等错误
+5. Crypto，getStrongprime,HAVE_DECL_MPZ_POWM_SEC等错误
 
   ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/22.png)
 
@@ -80,7 +70,7 @@
 	
 	> pip install pycrypto==2.4.1
 
-7. 用户，系统用户，管理用户对比
+6. 用户，系统用户，管理用户对比
 
 	> 为了简单的描述这个问题，我们举例来说明， 用户 小明(公司员工)， 系统用户 dev(后端服务器上存在的账号),
 
@@ -96,7 +86,7 @@
    ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/8.jpg)
 
 
-8. web登录，当前帐号是admin 账号，想WebTerminal,报没有授权系统用户如下图 
+7. web登录，当前帐号是admin 账号，想WebTerminal,报没有授权系统用户如下图 
 
   ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/9.png)
 
@@ -106,19 +96,19 @@
 
   ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/10.png)
 
-9. 运行run_websocket.py 结果,报错 django.db.utils.OperationalError: (1045, &quot;Access denied for user &#039;jumpserver&#039;@&#039;127.0.0.1&#039; (using password: YES)&quot;) 
+8. 报错 `django.db.utils.OperationalError: (1045, Access denied for user  jumpserver 127.0.0.1  (using password: YES))`
 
     > 原因： 通常是配置信息不对
 
     > 解决：先查检 mysql -u jumpserver -p -h 127.0.0.1 正常登录 ，再查检一下jumpserver.conf 配置文件中[db]部分信息是否正确 
 
-10. 安装完成后，使用admin登陆,输入正确密码点击登陆还是停留在登陆页面，也不提示用户名密码失败。若估计输入错误的用户名密码就会提示密码错误 
+9. 安装完成后，使用admin登陆,输入正确密码点击登陆还是停留在登陆页面，也不提示用户名密码失败。若估计输入错误的用户名密码就会提示密码错误 
 
     > 原因：IE浏览器不兼容，兼容问题
 
     > 解决：换成Chrome、火狐、360要用极速模式 
 
-11. cd jumpserver/install &amp;&amp; pip install -r requirements.txt  安装报错 
+10. ./install.py  安装报错  
 
    ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/11.png)
 
@@ -126,117 +116,32 @@
 
     > 解决：pip install -r requirements.txt 多尝试几次
 
-12. web terminal 链接空白 如图 
+    > 或者指定源安装
 
-  ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/12.png)
+    > `pip install -r requirements.txt -i http://pypi.hustunique.com/simple/`
 
-    > 原因：cat /opt/jumpserver/jumpserver.conf 查看 [websocket]部分，端口是不是写在了下一行，如下图
- 
-   ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/13.png)
 
-    > 解决：修改成 web_socket_host = 172.19.92.129:3000 
-
-13. 用户连接时候 包 python: can&#039;t open file &#039;/opt/jumpserver/connect.py&#039;: [Errno 2] No such file or directory 
-
-    > 原因：安装文件,不是放在/opt/jumpserver下面，不想放这目录下
-
-    > 解决：修改 /etc/profile.d/zzjumpserver.sh 中的connect.py路径
-
-   ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/14.png)
-
-14. web terminal 无法连接上
+11. web terminal 无法连接上
 
    ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/15.png)
 
+    > 原因：资产不是网络设备而是主机，推送系统用户 使用了模拟推送，此时[]里面是空的
 
-    > 1.原因：数据库超时 如下图
+    > 解决：选择使用密钥 
 
-   ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/16.png)
+    > 以上只是其中一种原因
 
-    > 解决：这是Django的一个BUG，官方修改意见，修改django相关代码来解决. 
-
-    > cd /usr/lib/python2.6/site-packages/django/db/backends 
-
-    > vim __init__.py  在122行处修改
- 
-    > if self.connection is None **or not self.is_usable():**
-
-    > 注：字体加粗为修改部分 
-
-    > 如果修改django相关代码没解决，在参考以下这个方法 
-
-    > 解决：需要把数据库的timeout设置长些
-
-    > wait_timeout            = 864000 
-
-    > mysql&gt;set global wait_timeout=864000; 
-
-    > 然后修改：vim /etc/my.cnf   重启一下服务 service mysqld restart 
-
-    > [mysqld] 
-
-    > wait_timeout            = 864000 
-
-    > interactive_timeout  = 864000 
-
-    > 2.原因：Websocket: session_key: 这个后面是空的 如下图
-
-   ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/17.png)
-
-    > 注：可以查看日志 tail -n 30 /opt/jumpserver/logs/jumpserver.log  确认一下是不是这个原因 
-
-    > 正常是这样run_websocket.py - DEBUG - Websocket: session_key: 5x9dt47i4oluoeyusw3feav7b81lai86
-
-    > 解决：可能是访问地址和jumpserver.conf的[websocket]部分写的不一致 
-
-    > vim /opt/jumpserver/jumpserver.conf 
-
-    > [websocket] 
-
-    > web_socket_host = 192.168.20.137:3000
-
-    > 3.报错如图 
-
-   ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/18.png)
-
-    > 原因：使用域名或者更换ip时，没有对jumpserver.conf 配置文件进行相应修改 
-
-    > 解决：修改相应jumpserver.conf 配置文件 
-
-    > 4.原因：docker 网络配置用NAT（公网访问，默认端口：3000也要映射）
- 
-    > 解决：web_socket_host = 宿主机的ip+端口 
-
-    > 5.原因：jumpserver部署在内网,通过防火墙提供公网端口的时候 ,连不上 
-
-    > 解决：jumpserver.conf文件
- 
-    > [websocket] 
-
-    > web_socket_host =ip:3000 中ip地址必须是websocket映射的公网地址,否则webssh方式,连不上. 
-
-    > 6.ServerError: 端口可能不对 Connect SSH Socket Port Error, Please Correct it.
+12. ServerError: 端口可能不对 Connect SSH Socket Port Error, Please Correct it.
  
     > 原因：后端服务器是否没有启动，关机状态。 
 
-
-15. web terminal 登录后会自动换行，以及执行命令有一个“-”就会换行，如下图 
-
-   ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/19.png)
-
-   ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/20.png)
-
-    > 原因： webtermina默认字体使用Monaco
-
-    > 解决：安装Monaco字体 或者更新至v0.3.1 
-
-16. 报错如图 
+13. 报错如图 
 
    ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/21.png)
 
     > 解决：pip install paramiko --upgrade 
 
-17. 推送系统用户时，报错：visudo:command not found 
+14. 推送系统用户时，报错：visudo:command not found 
 
    ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/24.png)
 
@@ -244,7 +149,7 @@
 
     > 解决：ln -s /usr/sbin/visudo /usr/bin/visudo 加了个软连接 可以了 
 
-18. 报错UnicodeEncodeError如图 
+15. 报错UnicodeEncodeError如图 
 
    ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/23.png)
 
@@ -252,54 +157,7 @@
 
     > 解决：主机名不要用中文 
 
-
-19. 在web-terminal 界面，使用ll 命令，如果出来的内容有中文，会导致界面无响应 
-
-    > 原因：原先是LANG=zh_CN.GB18030 
-
-    > 解决：使用root帐号再/etc/sysconfig/i18n 修改内容LANG=&quot;zh_CN.UTF-8&quot; 
-
-20. 使用vi /etc/resolv.conf  ，web界面无响应了 
-
-    > 原因：使用的普通用户没有操作这些文件夹的权限 
-
-    > 解决：用root帐号赋予权限就可以了 
-
-21. 没有该用户，或许你是以root运行的 No that user
-
-   ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/29.png)
- 
-    > 解决：cd /etc/profile.d 
-
-    > vim zzjumpserver.sh 
-
-   ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/28.png)
-
-    > export LANG='zh_CN.UTF-8'
-
-    > if [ "$USER" != "admin" ] && [ "$USER" != "root" ];then
-
-    > ...
-
-    > ...
-
-22. 用户无法登录、登录时闪退 
-
-    > 解决：解决就是进入单用户模式，cd /etc/profile.d 删除目录下的zzjumpserver.sh，然后reboot 重启就可以登录了
-
-   ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/27.png)
-
-    > 注：文件是被保护的不能删除 运行下面命令 把系统文件权限改成可读写（rw），命令mount -o remount,rw / 
-
-    > 登录后:cd /opt/jumpserver/install/ 
-
-    > vim zzjumpserver.sh 
-
-    > 同问题21.没有该用户，或许你是以root运行的 No that user 解决方法修改文件
- 
-    > 然后cp /opt/jumpserver/install/zzjumpserver.sh /etc/profile.d/ 
-
-23. ssh密钥登录不上，如图 
+16. ssh密钥登录不上，如图 
 
    ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/26.png)
 
@@ -307,7 +165,7 @@
 
     > 解决：35054用户应该先登录jumpserver 在跳转登录172.19.16.230 
 
-24. jumpserver如何更新代码
+17. jumpserver如何更新代码
  
     > cd /opt/jumpserver
  
@@ -315,7 +173,7 @@
 
    ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/25.png)
 
-25. 推送系统用户失败：错误提示是/var/tmp/scl5N8iRw: line 8: -k: command not found 
+18. 推送系统用户失败：错误提示是/var/tmp/scl5N8iRw: line 8: -k: command not found 
 
    ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/30.png)
 
@@ -324,7 +182,7 @@ which sudo查看sudo命令的路径是否为/usr/bin/sudo
 
     > 解决：可以弄个软链接 或者 把路径改回去 或者 卸载软件 
 
-26. 报错如图
+19. 报错如图
 
    ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/32.png)
 
@@ -346,7 +204,7 @@ which sudo查看sudo命令的路径是否为/usr/bin/sudo
 
     > `dev:x:1002:1001::/home/dev:/bin/bash` 
 
-27. 输入g没有显示组  
+20. 输入g没有显示组  
 
    ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/34.png)
 
@@ -354,7 +212,7 @@ which sudo查看sudo命令的路径是否为/usr/bin/sudo
 
     > 解决：授权规则 方式中  选择资产组   授权  输入g 才会显示 
 
-28. 请输入正确ID
+21. 请输入正确ID
 
    ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/35.png)
 
@@ -362,7 +220,7 @@ which sudo查看sudo命令的路径是否为/usr/bin/sudo
 
     > 解决：应该先输入p再输入ID 
 
-29. Error: ansible requires a json module, none found!
+22. Error: ansible requires a json module, none found!
 
    ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/36.png) 
 
@@ -370,7 +228,7 @@ which sudo查看sudo命令的路径是否为/usr/bin/sudo
 
     > 解决：要不升级python要不就安装python-simplejson 
 
-31. 推送系统用户报错cp:/etc/sudoers: NO such file or directory ..
+23. 推送系统用户报错cp:/etc/sudoers: NO such file or directory ..
 
    ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/37.png)
 
@@ -378,7 +236,7 @@ which sudo查看sudo命令的路径是否为/usr/bin/sudo
 
     > 解决：ln -s /usr/local/etc/sudoers /etc/sudoers 
 
-30. 推送系统用户报错如图 LANG=C:command not found 
+24. 推送系统用户报错如图 LANG=C:command not found 
 
    ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/38.png)
 
@@ -405,7 +263,7 @@ which sudo查看sudo命令的路径是否为/usr/bin/sudo
 
     > ln -s /usr/local/bin/bash /bin/bash
 
-32. SSH Error: Permission denied (publickey) 
+25. SSH Error: Permission denied (publickey) 
 
    ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/39.png)
 
@@ -413,7 +271,7 @@ which sudo查看sudo命令的路径是否为/usr/bin/sudo
 
     > 解决：PasswordAuthentication yes   #不能关闭ssh密码登录 
 
-33. 推送系统用户报错：Aborting, target useres selinux but python bindings( libselinux-python)are n't installed!
+26. 推送系统用户报错：Aborting, target useres selinux but python bindings( libselinux-python)are n't installed!
 
    ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/40.png)
 
@@ -421,7 +279,7 @@ which sudo查看sudo命令的路径是否为/usr/bin/sudo
 
     > 解决：yum install libselinux-python -y
 
-34. 认证失败 Authentication Error 如下图
+27. 认证失败 Authentication Error 如下图
 
    ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/42.png)
 
@@ -431,7 +289,7 @@ which sudo查看sudo命令的路径是否为/usr/bin/sudo
 
     > 解决：改为 UsePAM yes
 
-35. 推送系统用户报错：FAILED: key cannot be used for signing
+28. 推送系统用户报错：FAILED: key cannot be used for signing
 
    ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/44.png)
 
@@ -439,7 +297,7 @@ which sudo查看sudo命令的路径是否为/usr/bin/sudo
 
     > 解决：设置-->默认设置
 
-36. 报错如下图
+29. 报错如下图
 
    ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/45.png)
 
@@ -450,7 +308,7 @@ which sudo查看sudo命令的路径是否为/usr/bin/sudo
     > 解决：启动后端服务器
 
 
-36. git clone 失败
+30. git clone 失败
 
    ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/47.png)
 
@@ -458,7 +316,7 @@ which sudo查看sudo命令的路径是否为/usr/bin/sudo
 
     > 解决：设置一下系统时间
 
-37. 安装报错： gcc:error: /usr/lib/rpm/redhat/redhat-hardened-cc1: NO such file or directory
+31. 安装报错： gcc:error: /usr/lib/rpm/redhat/redhat-hardened-cc1: NO such file or directory
 
    ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/48.png)
 
@@ -466,7 +324,7 @@ which sudo查看sudo命令的路径是否为/usr/bin/sudo
 
     > 解决：yum -y install rpm-build
 
-38. 报错如图
+32. 报错如图
 
    ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/49.png)
 
@@ -474,7 +332,7 @@ which sudo查看sudo命令的路径是否为/usr/bin/sudo
 
     > 解决：先查看 ll /usr/lib64/libssl*  然后需要创建相应的软链接
 
-39. 使用拥有sudo权限的用户做为管理用户而不使用root 
+33. 使用拥有sudo权限的用户做为管理用户而不使用root 
 
     > 解决：客户端：vim /etc/sudoers 添加 user    ALL=(ALL)   NOPASSWD:ALL
 
