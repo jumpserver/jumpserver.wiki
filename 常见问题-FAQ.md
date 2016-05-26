@@ -182,29 +182,7 @@ which sudo查看sudo命令的路径是否为/usr/bin/sudo
 
     > 解决：可以弄个软链接 或者 把路径改回去 或者 卸载软件 
 
-19. 报错如图
-
-   ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/32.png)
-
-   ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/33.png)
-
-    > 原因：更新没有测试导致的，cat /etc/passwd 用户shell为connect.py ,已经回滚 
-
-    > 解决：请更新 
-
-    > git pull 
-
-    > rm -rf /etc/profile.d/zzjumpserver.sh 
-
-    > cd /opt/jumpserver/install 
-
-    > cp zzjumpserver.sh /etc/profile.d 
-
-    > vim /etc/passwd 修改用户的shell为bash 
-
-    > `dev:x:1002:1001::/home/dev:/bin/bash` 
-
-20. 输入g没有显示组  
+19. 输入g没有显示组  
 
    ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/34.png)
 
@@ -212,7 +190,7 @@ which sudo查看sudo命令的路径是否为/usr/bin/sudo
 
     > 解决：授权规则 方式中  选择资产组   授权  输入g 才会显示 
 
-21. 请输入正确ID
+20. 请输入正确ID
 
    ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/35.png)
 
@@ -220,7 +198,7 @@ which sudo查看sudo命令的路径是否为/usr/bin/sudo
 
     > 解决：应该先输入p再输入ID 
 
-22. Error: ansible requires a json module, none found!
+21. Error: ansible requires a json module, none found!
 
    ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/36.png) 
 
@@ -228,7 +206,7 @@ which sudo查看sudo命令的路径是否为/usr/bin/sudo
 
     > 解决：要不升级python要不就安装python-simplejson 
 
-23. 推送系统用户报错cp:/etc/sudoers: NO such file or directory ..
+22. 推送系统用户报错cp:/etc/sudoers: NO such file or directory ..
 
    ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/37.png)
 
@@ -236,7 +214,7 @@ which sudo查看sudo命令的路径是否为/usr/bin/sudo
 
     > 解决：ln -s /usr/local/etc/sudoers /etc/sudoers 
 
-24. 推送系统用户报错如图 LANG=C:command not found 
+23. 推送系统用户报错如图 LANG=C:command not found 
 
    ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/38.png)
 
@@ -263,7 +241,7 @@ which sudo查看sudo命令的路径是否为/usr/bin/sudo
 
     > ln -s /usr/local/bin/bash /bin/bash
 
-25. SSH Error: Permission denied (publickey) 
+24. SSH Error: Permission denied (publickey) 
 
    ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/39.png)
 
@@ -271,7 +249,7 @@ which sudo查看sudo命令的路径是否为/usr/bin/sudo
 
     > 解决：PasswordAuthentication yes   #不能关闭ssh密码登录 
 
-26. 推送系统用户报错：Aborting, target useres selinux but python bindings( libselinux-python)are n't installed!
+25. 推送系统用户报错：Aborting, target useres selinux but python bindings( libselinux-python)are n't installed!
 
    ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/40.png)
 
@@ -279,7 +257,7 @@ which sudo查看sudo命令的路径是否为/usr/bin/sudo
 
     > 解决：yum install libselinux-python -y
 
-27. 认证失败 Authentication Error 如下图
+26. 认证失败 Authentication Error 如下图
 
    ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/42.png)
 
@@ -289,7 +267,7 @@ which sudo查看sudo命令的路径是否为/usr/bin/sudo
 
     > 解决：改为 UsePAM yes
 
-28. 推送系统用户报错：FAILED: key cannot be used for signing
+27. 推送系统用户报错：FAILED: key cannot be used for signing
 
    ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/44.png)
 
@@ -297,7 +275,7 @@ which sudo查看sudo命令的路径是否为/usr/bin/sudo
 
     > 解决：设置-->默认设置
 
-29. 报错如下图
+28. 报错如下图
 
    ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/45.png)
 
@@ -316,7 +294,7 @@ which sudo查看sudo命令的路径是否为/usr/bin/sudo
 
     > 解决：设置一下系统时间
 
-31. 安装报错： gcc:error: /usr/lib/rpm/redhat/redhat-hardened-cc1: NO such file or directory
+29. 安装报错： gcc:error: /usr/lib/rpm/redhat/redhat-hardened-cc1: NO such file or directory
 
    ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/48.png)
 
@@ -324,7 +302,7 @@ which sudo查看sudo命令的路径是否为/usr/bin/sudo
 
     > 解决：yum -y install rpm-build
 
-32. 报错如图
+30. 报错如图
 
    ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/49.png)
 
@@ -332,7 +310,7 @@ which sudo查看sudo命令的路径是否为/usr/bin/sudo
 
     > 解决：先查看 ll /usr/lib64/libssl*  然后需要创建相应的软链接
 
-33. 使用拥有sudo权限的用户做为管理用户而不使用root 
+31. 使用拥有sudo权限的用户做为管理用户而不使用root 
 
     > 解决：客户端：vim /etc/sudoers 添加 user    ALL=(ALL)   NOPASSWD:ALL
 
