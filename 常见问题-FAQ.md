@@ -323,11 +323,11 @@ which sudo查看sudo命令的路径是否为/usr/bin/sudo
 
     > 原因：客户端sshd_config 中SFTP默认路径信息不对 
 
-    >       cat /etc/ssh/sshd_conf 
+    > cat /etc/ssh/sshd_conf 
 
-    >       Subsystem sftp /usr/libexec/sftp-server 
+    > Subsystem sftp /usr/libexec/sftp-server 
 
-    >       ll /usr/libexec/sftp-server   是否会列出该文件信息，可用于判断路径对不对 
+    > ll /usr/libexec/sftp-server   是否会列出该文件信息，可用于判断路径对不对 
 
     > 解决：一种/usr/libexec/sftp-server路是对的
 
@@ -344,3 +344,27 @@ which sudo查看sudo命令的路径是否为/usr/bin/sudo
     > Subsystem sftp /usr/libexec/openssh/sftp-serve 
 
     > 注：修改后保存 service sshd restart 
+
+34. 报错: failed to open a SFTP connection ((1, 'Administratively prohibited')) 
+
+   ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/52.png)
+
+    > 原因：客户端sshd_config中启用了 
+
+    > MaxAuthTries 4 
+
+    > MaxSessions 2 
+
+    > 解决：用#号注释掉保存, service sshd restart 
+
+    > jms 服务重启 ./service.sh restart 
+
+35.  报错如图 
+
+   ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/53.png)
+
+    > 原因：系统没有安装_ssl module
+ 
+    > 解决：yum install openssl openssl-devel
+ 
+    > 注：如果是编译安装的python，安装openssl后需重新编译下
