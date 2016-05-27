@@ -315,3 +315,32 @@ which sudo查看sudo命令的路径是否为/usr/bin/sudo
     > 解决：客户端：vim /etc/sudoers 添加 user    ALL=(ALL)   NOPASSWD:ALL
 
    ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/50.png)
+
+
+33. 报错: failed to open a SFTP connection,如图 
+
+   ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/51.png)
+
+    > 原因：客户端sshd_config 中SFTP默认路径信息不对 
+
+    >       cat /etc/ssh/sshd_conf 
+
+    >       Subsystem sftp /usr/libexec/sftp-server 
+
+    >       ll /usr/libexec/sftp-server   是否会列出该文件信息，可用于判断路径对不对 
+
+    > 解决：一种/usr/libexec/sftp-server路是对的
+
+    > ln -s /usr/libexec/openssh/sftp-serve /usr/libexec/sftp-server  创建软连接
+ 
+    > vim /etc/ssh/sshd_conf
+
+    > Subsystem sftp /usr/libexec/openssh/sftp-serve
+ 
+    > 另一种/usr/libexec/sftp-server路是不对，正确路径是/usr/libexec/openssh/sftp-serve
+
+    > vim /etc/ssh/sshd_conf 
+
+    > Subsystem sftp /usr/libexec/openssh/sftp-serve 
+
+    > 注：修改后保存 service sshd restart 
