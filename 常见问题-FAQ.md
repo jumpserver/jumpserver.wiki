@@ -66,7 +66,7 @@
 
     > 保存后执行命令：
 
-    > source /etc/profil
+    > source /etc/profile
 
 6. mpz_powm_sec
 
