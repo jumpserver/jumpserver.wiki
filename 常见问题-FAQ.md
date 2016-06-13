@@ -3,22 +3,22 @@
 
 1. 查看日志
 
-   >  tail -f  /opt/jumpserver/logs/jumpserver.log
+    > tail -f  /opt/jumpserver/logs/jumpserver.log
 
-   >  注：里面包含了详细的日志，包含了账号和密码，一切完成后，请将 jumpserver.conf中的log改为 warning等
+    > 注：里面包含了详细的日志，包含了账号和密码，一切完成后，请将 jumpserver.conf中的log改为 warning等
 
 2. 推送系统用户失败,Authentication failed，报错如下图
 
    ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/0.png)
 
-   > 在系统用户列表,点击系统用户名称，查看系统用户详情，**把鼠标放到失败按钮上或点击**，会看到失败的原因，如下图
+    > 在系统用户列表,点击系统用户名称，查看系统用户详情，**把鼠标放到失败按钮上或点击**，会看到失败的原因，如下图
 
    ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/1.png)
 
 
-   >  原因：管理用户不对或密码不对
+    > 原因：管理用户不对或密码不对
 
-   >  解决：查检你的管理帐号设置的正确，管理帐号是后端服务器真实存在的，再重新推送。如下图
+    > 解决：查检你的管理帐号设置的正确，管理帐号是后端服务器真实存在的，再重新推送。如下图
 
    ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/3.png)
 
@@ -29,30 +29,102 @@
 
    ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/7.png)
 
-	> 原因：出现mail,smtp等错误通常都是由于发送邮件导致的
+    > 原因：出现mail,smtp等错误通常都是由于发送邮件导致的
 
-	> 解决：请尝试不同提供商的邮件设置
+    > 解决：请尝试不同提供商的邮件设置
 
    ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/5.png)
 
-	> 原因：该邮箱并不存在
+    > 原因：该邮箱并不存在
 
-	> 解决：使用真实邮箱
+    > 解决：使用真实邮箱
 
    ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/6.png)
 
 
-	> 原因：ssl没有启用
+    > 原因：ssl没有启用
 
-	> 解决：vim /opt/jumpserver/jumpserver.conf 中 email_use_tls = False 将False改为True 
+    > 解决：vim /opt/jumpserver/jumpserver.conf 中 email_use_tls = False 将False改为True 
 
 4. service启动失败
 
-	> 请进入jumpserver目录，手动运行 
+    > 请进入jumpserver目录，手动运行 
 
-	> ./service.sh restart
+    > ./service.sh restart
 
-	> 注：如果启动失败端口是否被占用，默认端口是8000，web访问要加上:8000,可以vim jumpserver.conf  8000修改为80
+    > 注：如果启动失败端口是否被占用，默认端口是8000，web访问要加上:8000,可以vim jumpserver.conf  8000修改为80
+
+5. Permission denied /home/test/.python-eggs,PYTHON_EGG_CACHE
+
+  ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/54.png)
+
+    > 原因：没有权限创建
+
+    > 解决：vim /etc/profile
+
+    > export PYTHON_EGG_CACHE=/tmp/.python-eggs
+
+    > 保存后执行命令：
+
+    > source /etc/profil
+
+6. mpz_powm_sec
+
+  ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/55.png)
+
+    > 原因：系统自带 gmp 库版本太低，需要升级到 gmp 5.x
+
+    > 解决：
+
+    > 1.可以到 http://ftp.gnu.org/gnu/gmp/ 下载最新版并解压
+
+    > cd /tmp 
+
+    > wget http://ftp.gnu.org/gnu/gmp/gmp-6.1.0.tar.bz2
+
+    > tar xjvf gmp-5.1.3.tar.bz2
+
+    > 2.编译安装
+
+    > cd gmp-6.1.0
+
+    > ./configure
+
+    > make
+
+    > make install
+
+    > 3.加入 ldconfig
+
+    > echo "/usr/local/lib" >> /etc/ld.so.conf.d/gmp.conf
+
+    > ldconfig
+
+    > 4.确认是否已经加入
+
+    > strings /etc/ld.so.cache|grep gmp
+
+    > libgmpxx.so.4
+
+    > /usr/lib64/libgmpxx.so.4
+
+    > libgmp.so.10
+
+    > /usr/local/lib/libgmp.so.10
+
+    > libgmp.so.3
+
+    > /usr/lib64/libgmp.so.3
+
+    > libgmp.so
+
+    > /usr/local/lib/libgmp.so
+
+    > 5.重新安装 pycrypto
+
+    > pip uninstall pycrypto
+
+    > pip install pycrypto
 
 5. Crypto，getStrongprime,HAVE_DECL_MPZ_POWM_SEC等错误
 
@@ -60,27 +132,27 @@
 
   ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/31.png)
 
-	> 很常见的错误，通常是由 pycrypto的版本问题，请卸载重新安装
+    > 很常见的错误，通常是由 pycrypto的版本问题，请卸载重新安装
 
-	> pip uninstall pycrypto 
+    > pip uninstall pycrypto 
 	
-	> rm -rf /usr/lib64/python2.6/site-packages/Crypto/
+    > rm -rf /usr/lib64/python2.6/site-packages/Crypto/
 
-	> rm -rf  /usr/lib64/python2.6/site-packages/pycrypto-2.6.1-py2.6-linux-x86_64.egg（大部分不执行这条就能解决）
+    > rm -rf  /usr/lib64/python2.6/site-packages/pycrypto-2.6.1-py2.6-linux-x86_64.egg（大部分不执行这条就能解决）
 	
-	> pip install pycrypto==2.4.1
+    > pip install pycrypto==2.4.1
 
 6. 用户，系统用户，管理用户对比
 
-	> 为了简单的描述这个问题，我们举例来说明， 用户 小明(公司员工)， 系统用户 dev(后端服务器上存在的账号),
+    > 为了简单的描述这个问题，我们举例来说明， 用户 小明(公司员工)， 系统用户 dev(后端服务器上存在的账号),
 
-	>  授权时将 系统用户dev在某台服务器授权给小明时，这是小明登陆后面的服务器，其实是登陆了服务器上的dev用户,
+    > 授权时将 系统用户dev在某台服务器授权给小明时，这是小明登陆后面的服务器，其实是登陆了服务器上的dev用户,
 
-	>  类似  [xiaoming@localhost ~]$ ssh dev@somehost 。管理账号是为了帮助大家推送系统用户用的，
+    > 类似  [xiaoming@localhost ~]$ ssh dev@somehost 。管理账号是为了帮助大家推送系统用户用的，
 
-	>  在jumpserver上新建系统用户并推送，其实相当于 ssh 管理账户@somehost -e 'useradd 系统账号', 
+    > 在jumpserver上新建系统用户并推送，其实相当于 ssh 管理账户@somehost -e 'useradd 系统账号', 
 
-	> 当然，我们是用ansible完成这样的操作,流程图如下图
+    > 当然，我们是用ansible完成这样的操作,流程图如下图
 
 
    ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/8.jpg)
