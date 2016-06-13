@@ -76,13 +76,9 @@
 
     > 解决：
 
-    > 1.可以到 http://ftp.gnu.org/gnu/gmp/ 下载最新版并解压
+    > 1.gmp-6.1.0.tar.bz2 下载最新版并解压
 
-    > cd /tmp 
-
-    > wget http://ftp.gnu.org/gnu/gmp/gmp-6.1.0.tar.bz2
-
-    > tar xjvf gmp-5.1.3.tar.bz2
+    > tar xjvf gmp-6.1.0.tar.bz2
 
     > 2.编译安装
 
@@ -126,7 +122,7 @@
 
     > pip install pycrypto
 
-5. Crypto，getStrongprime,HAVE_DECL_MPZ_POWM_SEC等错误
+7. Crypto，getStrongprime,HAVE_DECL_MPZ_POWM_SEC等错误
 
   ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/22.png)
 
@@ -142,7 +138,7 @@
 	
     > pip install pycrypto==2.4.1
 
-6. 用户，系统用户，管理用户对比
+8. 用户，系统用户，管理用户对比
 
     > 为了简单的描述这个问题，我们举例来说明， 用户 小明(公司员工)， 系统用户 dev(后端服务器上存在的账号),
 
@@ -158,7 +154,7 @@
    ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/8.jpg)
 
 
-7. web登录，当前帐号是admin 账号，想WebTerminal,报没有授权系统用户如下图 
+9. web登录，当前帐号是admin 账号，想WebTerminal,报没有授权系统用户如下图 
 
   ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/9.png)
 
@@ -168,19 +164,19 @@
 
   ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/10.png)
 
-8. 报错 `django.db.utils.OperationalError: (1045, Access denied for user  jumpserver 127.0.0.1  (using password: YES))`
+10. 报错 `django.db.utils.OperationalError: (1045, Access denied for user  jumpserver 127.0.0.1  (using password: YES))`
 
     > 原因： 通常是配置信息不对
 
     > 解决：先查检 mysql -u jumpserver -p -h 127.0.0.1 正常登录 ，再查检一下jumpserver.conf 配置文件中[db]部分信息是否正确 
 
-9. 安装完成后，使用admin登陆,输入正确密码点击登陆还是停留在登陆页面，也不提示用户名密码失败。若估计输入错误的用户名密码就会提示密码错误 
+11. 安装完成后，使用admin登陆,输入正确密码点击登陆还是停留在登陆页面，也不提示用户名密码失败。若估计输入错误的用户名密码就会提示密码错误 
 
     > 原因：IE浏览器不兼容，兼容问题
 
     > 解决：换成Chrome、火狐、360要用极速模式 
 
-10. ./install.py  安装报错  
+12. ./install.py  安装报错  
 
    ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/11.png)
 
@@ -193,7 +189,7 @@
     > `pip install -r requirements.txt -i http://pypi.hustunique.com/simple/`
 
 
-11. web terminal 无法连接上
+13. web terminal 无法连接上
 
    ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/15.png)
 
@@ -203,17 +199,17 @@
 
     > 以上只是其中一种原因
 
-12. ServerError: 端口可能不对 Connect SSH Socket Port Error, Please Correct it.
+14. ServerError: 端口可能不对 Connect SSH Socket Port Error, Please Correct it.
  
     > 原因：后端服务器是否没有启动，关机状态。 
 
-13. 报错如图 
+15. 报错如图 
 
    ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/21.png)
 
     > 解决：pip install paramiko --upgrade 
 
-14. 推送系统用户时，报错：visudo:command not found 
+16. 推送系统用户时，报错：visudo:command not found 
 
    ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/24.png)
 
@@ -221,7 +217,7 @@
 
     > 解决：ln -s /usr/sbin/visudo /usr/bin/visudo 加了个软连接 可以了 
 
-15. 报错UnicodeEncodeError如图 
+17. 报错UnicodeEncodeError如图 
 
    ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/23.png)
 
@@ -229,7 +225,7 @@
 
     > 解决：主机名不要用中文 
 
-16. ssh密钥登录不上，如图 
+18. ssh密钥登录不上，如图 
 
    ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/26.png)
 
@@ -237,7 +233,7 @@
 
     > 解决：35054用户应该先登录jumpserver 在跳转登录172.19.16.230 
 
-17. jumpserver如何更新代码
+19. jumpserver如何更新代码
  
     > cd /opt/jumpserver
  
@@ -245,7 +241,7 @@
 
    ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/25.png)
 
-18. 推送系统用户失败：错误提示是/var/tmp/scl5N8iRw: line 8: -k: command not found 
+20. 推送系统用户失败：错误提示是/var/tmp/scl5N8iRw: line 8: -k: command not found 
 
    ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/30.png)
 
@@ -254,7 +250,7 @@ which sudo查看sudo命令的路径是否为/usr/bin/sudo
 
     > 解决：可以弄个软链接 或者 把路径改回去 或者 卸载软件 
 
-19. 输入g没有显示组  
+21. 输入g没有显示组  
 
    ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/34.png)
 
@@ -262,7 +258,7 @@ which sudo查看sudo命令的路径是否为/usr/bin/sudo
 
     > 解决：授权规则 方式中  选择资产组   授权  输入g 才会显示 
 
-20. 请输入正确ID
+22. 请输入正确ID
 
    ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/35.png)
 
@@ -270,7 +266,7 @@ which sudo查看sudo命令的路径是否为/usr/bin/sudo
 
     > 解决：应该先输入p再输入ID 
 
-21. Error: ansible requires a json module, none found!
+23. Error: ansible requires a json module, none found!
 
    ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/36.png) 
 
@@ -278,7 +274,7 @@ which sudo查看sudo命令的路径是否为/usr/bin/sudo
 
     > 解决：要不升级python要不就安装python-simplejson 
 
-22. 推送系统用户报错cp:/etc/sudoers: NO such file or directory ..
+24. 推送系统用户报错cp:/etc/sudoers: NO such file or directory ..
 
    ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/37.png)
 
@@ -286,7 +282,7 @@ which sudo查看sudo命令的路径是否为/usr/bin/sudo
 
     > 解决：ln -s /usr/local/etc/sudoers /etc/sudoers 
 
-23. 推送系统用户报错如图 LANG=C:command not found 
+25. 推送系统用户报错如图 LANG=C:command not found 
 
    ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/38.png)
 
@@ -313,7 +309,7 @@ which sudo查看sudo命令的路径是否为/usr/bin/sudo
 
     > ln -s /usr/local/bin/bash /bin/bash
 
-24. SSH Error: Permission denied (publickey) 
+26. SSH Error: Permission denied (publickey) 
 
    ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/39.png)
 
@@ -321,7 +317,7 @@ which sudo查看sudo命令的路径是否为/usr/bin/sudo
 
     > 解决：PasswordAuthentication yes   #不能关闭ssh密码登录 
 
-25. 推送系统用户报错：Aborting, target useres selinux but python bindings( libselinux-python)are n't installed!
+27. 推送系统用户报错：Aborting, target useres selinux but python bindings( libselinux-python)are n't installed!
 
    ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/40.png)
 
@@ -329,7 +325,7 @@ which sudo查看sudo命令的路径是否为/usr/bin/sudo
 
     > 解决：yum install libselinux-python -y
 
-26. 认证失败 Authentication Error 如下图
+28. 认证失败 Authentication Error 如下图
 
    ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/42.png)
 
@@ -339,7 +335,7 @@ which sudo查看sudo命令的路径是否为/usr/bin/sudo
 
     > 解决：改为 UsePAM yes
 
-27. 推送系统用户报错：FAILED: key cannot be used for signing
+29. 推送系统用户报错：FAILED: key cannot be used for signing
 
    ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/44.png)
 
@@ -347,7 +343,7 @@ which sudo查看sudo命令的路径是否为/usr/bin/sudo
 
     > 解决：设置-->默认设置
 
-28. 报错如下图
+30. 报错如下图
 
    ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/45.png)
 
@@ -358,7 +354,7 @@ which sudo查看sudo命令的路径是否为/usr/bin/sudo
     > 解决：启动后端服务器
 
 
-30. git clone 失败
+31. git clone 失败
 
    ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/47.png)
 
@@ -366,7 +362,7 @@ which sudo查看sudo命令的路径是否为/usr/bin/sudo
 
     > 解决：设置一下系统时间
 
-29. 安装报错： gcc:error: /usr/lib/rpm/redhat/redhat-hardened-cc1: NO such file or directory
+32. 安装报错： gcc:error: /usr/lib/rpm/redhat/redhat-hardened-cc1: NO such file or directory
 
    ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/48.png)
 
@@ -374,7 +370,7 @@ which sudo查看sudo命令的路径是否为/usr/bin/sudo
 
     > 解决：yum -y install rpm-build
 
-30. 报错如图
+33. 报错如图
 
    ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/49.png)
 
@@ -382,14 +378,14 @@ which sudo查看sudo命令的路径是否为/usr/bin/sudo
 
     > 解决：先查看 ll /usr/lib64/libssl*  然后需要创建相应的软链接
 
-31. 使用拥有sudo权限的用户做为管理用户而不使用root 
+34. 使用拥有sudo权限的用户做为管理用户而不使用root 
 
     > 解决：客户端：vim /etc/sudoers 添加 user    ALL=(ALL)   NOPASSWD:ALL
 
    ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/50.png)
 
 
-33. 报错: failed to open a SFTP connection,如图 
+35. 报错: failed to open a SFTP connection,如图 
 
    ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/51.png)
 
@@ -417,7 +413,7 @@ which sudo查看sudo命令的路径是否为/usr/bin/sudo
 
     > 注：修改后保存 service sshd restart 
 
-34. 报错: failed to open a SFTP connection ((1, 'Administratively prohibited')) 
+36. 报错: failed to open a SFTP connection ((1, 'Administratively prohibited')) 
 
    ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/52.png)
 
@@ -431,7 +427,7 @@ which sudo查看sudo命令的路径是否为/usr/bin/sudo
 
     > jms 服务重启 ./service.sh restart 
 
-35.  报错如图 
+37.  报错如图 
 
    ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/53.png)
 
