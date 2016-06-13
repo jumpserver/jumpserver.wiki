@@ -96,25 +96,9 @@
 
     > ldconfig
 
-    > 4.确认是否已经加入
+    > 4.查看确认是否已经加入
 
     > strings /etc/ld.so.cache|grep gmp
-
-    > libgmpxx.so.4
-
-    > /usr/lib64/libgmpxx.so.4
-
-    > libgmp.so.10
-
-    > /usr/local/lib/libgmp.so.10
-
-    > libgmp.so.3
-
-    > /usr/lib64/libgmp.so.3
-
-    > libgmp.so
-
-    > /usr/local/lib/libgmp.so
 
     > 5.重新安装 pycrypto
 
