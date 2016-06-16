@@ -25,6 +25,7 @@ FreeBSD 环境要满足以下条件
         /bin/bash -> /usr/local/bin/bash
 
 3. 安装sudo
+
         [root@FreeBSD ~]# cd /usr/ports/security/sudo
 
         [root@FreeBSD /usr/ports/security/sudo]# make install clean
