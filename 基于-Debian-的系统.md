@@ -18,7 +18,7 @@
 
    > git clone https://github.com/jumpserver/jumpserver.git
 
-   > 注：不要安装在/root等目录
+   > 注：不要安装在/root、/home 等目录下，以免权限问题
 
 ##### 4. 执行安装脚本 
 
