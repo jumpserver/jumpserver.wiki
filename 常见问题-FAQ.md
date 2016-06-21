@@ -183,6 +183,28 @@
 
     > 以上只是其中一种原因
 
+   ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/56.png)
+
+    > 原因：资产的主机名称太长
+
+    > 解决：资产的主机名称小于54个字符，git pull 到最新代码，已限制53个字符 
+
+   ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/57.png)
+
+    > 原因：登录jms本机
+
+    > 解决：不要登录jms本机
+
+   ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/58.png)
+
+   ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/59.png)
+
+   ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/60.png)
+
+    > 原因：资产的主机名称包含"/"字符
+
+    > 解决：资产的主机名称不要有"/"字符，最好用"_"下划线
+
 14. ServerError: 端口可能不对 Connect SSH Socket Port Error, Please Correct it.
  
     > 原因：后端服务器是否没有启动，关机状态。 
