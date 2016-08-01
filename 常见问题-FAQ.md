@@ -193,6 +193,10 @@
 
     > 解决： ./service.sh restart 启动JMS
 
+    > 原因：添加系统用户设置密码时，用了特殊字符如@、中文等，从jumpserver.log 中可以看到role_pass是串编码
+
+    > 解决：设置密码不要用特殊字符如@、中文等
+
    ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/56.png)
 
     > 原因：资产的主机名称太长
