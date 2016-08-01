@@ -519,6 +519,7 @@ which sudo查看sudo命令的路径是否为/usr/bin/sudo
    ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/66.png)
 
     > 解决：
+
     > [root@test28 install]#rpm -qa|grep rpmforge
 
     > rpmforge-release-0.5.2-2.el6.rf.x86_64
