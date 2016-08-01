@@ -529,20 +529,6 @@ which sudo查看sudo命令的路径是否为/usr/bin/sudo
 
     > [root@test28 install]# yum install git
 
-    > Loaded plugins: fastestmirror, refresh-packagekit, security
-
-    > Loading mirror speeds from cached hostfile
-
-    > Loading mirror speeds from cached hostfile
-
-    > * base: mirrors.yun-idc.com
-
-    > * extras: mirror.bit.edu.cn
-
-    > * updates: mirror.bit.edu.cn
-
     > Setting up Install Process
 
     > Package git-1.7.1-4.el6_7.1.x86_64 already installed and latest version
-
-    > Nothing to do
