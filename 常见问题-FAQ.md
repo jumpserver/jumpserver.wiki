@@ -170,7 +170,7 @@
 
     > 或者指定源安装
 
-    > `pip install -r requirements.txt -i http://pypi.hustunique.com/simple/`
+    > `pip install -r requirements.txt -i http://pypi.douban.com/simple --trusted-host pypi.douban.com`
 
 
 13. web terminal 登陆失败
