@@ -236,6 +236,7 @@
     > vim date.sh
 
     `mkdir /opt/jumpserver/logs/tty/$(date +%Y%m%d)`
+
     `chmod -R 777 /opt/jumpserver/logs/tty/$(date +%Y%m%d)`
 
     > crontab -l
