@@ -173,13 +173,27 @@
     > `pip install -r requirements.txt -i http://pypi.hustunique.com/simple/`
 
 
-13. web terminal 无法连接上
+13. web terminal 登陆失败
 
    ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/15.png)
 
     > 原因：资产不是网络设备而是主机，推送系统用户 使用了模拟推送，此时[]里面是空的
 
     > 解决：选择使用密钥 
+
+    > 原因：推送系统用户,选择使用密钥推送,此时[]里面有主机名,而终端登陆客户端没问题
+
+    > 解决：先删除 /opt/jumpserver/keys/user 目录下的key,在尝试 web terminal登陆
+
+    > 原因：客户端sshd_config 中 AuthorizedKeysFile     .ssh/abc/authorized_keys路径修改过或者指定了其它用户的公钥
+
+    > 解决：AuthorizedKeysFile   .ssh/authorized_keys 修改回默认路径，service sshd restart 重启服务
+
+    > 原因：python manage.py runserver 10.10.100.176 8888,这样启动JMS而tornado并没有启动
+
+    > 解决： ./service.sh restart 启动JMS
+
+
 
     > 以上只是其中一种原因
 
