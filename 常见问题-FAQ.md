@@ -193,10 +193,6 @@
 
     > 解决： ./service.sh restart 启动JMS
 
-
-
-    > 以上只是其中一种原因
-
    ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/56.png)
 
     > 原因：资产的主机名称太长
