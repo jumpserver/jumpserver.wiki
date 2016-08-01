@@ -465,3 +465,17 @@ which sudo查看sudo命令的路径是否为/usr/bin/sudo
     > 解决：yum install openssl openssl-devel
  
     > 注：如果是编译安装的python，安装openssl后需重新编译下
+
+38.  ImportError: No module named cryptography.hazmat.backends
+
+   ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/61.png)
+ 
+    > 解决：pip install cryptography --force-reinstall
+
+39.  推送系统用户失败报错如图 
+
+   ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/62.png)
+
+    > 原因：客户端默认关闭sftp
+ 
+    > 解决：开启sftp
