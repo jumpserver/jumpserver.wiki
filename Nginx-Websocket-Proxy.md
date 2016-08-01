@@ -8,7 +8,7 @@
 * 示例如下
 
 <pre><code>
-user    nginx;
+#user    nginx;
 worker_processes        1;
  
 error_log       /var/log/nginx/error.log;
