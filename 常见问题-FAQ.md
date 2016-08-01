@@ -565,3 +565,9 @@ which sudo查看sudo命令的路径是否为/usr/bin/sudo
     > port = 8000 修改成80 或者修改url = http://[ip|域名]:8000
 
     > ./service.sh restart 让修改配置生效
+
+46.  完成JMS安装,启动失败，即便手动./service.sh restart还是启动失败
+
+    > 原因：使用virtualenv环境，而service.sh中python环境会使用宿主机的
+
+    > 解决：修改service.sh中python,改成pyenv中python绝对路径就行了
