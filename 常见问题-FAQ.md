@@ -555,3 +555,13 @@ which sudo查看sudo命令的路径是否为/usr/bin/sudo
     > 原因：没有jumpserver.conf配置文件（可能被你移动到别目录），或者[base]部分代码不对(被修改过)
 
     > 解决：cp一份回来
+
+45.  添加用户发送邮件中的URL少了端口
+
+    > 原因：JMS默认端口使用8000
+
+    > 解决：修改jumpserver.conf配置
+
+    > port = 8000 修改成80 或者修改url = http://[ip|域名]:8000
+
+    > ./service.sh restart 让修改配置生效
