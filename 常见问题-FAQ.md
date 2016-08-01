@@ -499,3 +499,9 @@ which sudo查看sudo命令的路径是否为/usr/bin/sudo
     > proxy_pass http://127.0.0.1:8000;
 
     > }
+
+41.  报错如图 
+
+   ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/64.png)
+
+    > 原因：磁盘满了
