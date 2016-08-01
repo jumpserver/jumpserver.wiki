@@ -185,13 +185,23 @@
 
     > 解决：先删除 /opt/jumpserver/keys/user 目录下的key,在尝试 web terminal登陆
 
-    > 原因：客户端sshd_config 中 AuthorizedKeysFile     .ssh/abc/authorized_keys路径修改过或者指定了其它用户的公钥
+    > 原因：客户端sshd_config 中 AuthorizedKeysFile     .ssh/abc/authorized_keys 路径修改过
 
     > 解决：AuthorizedKeysFile   .ssh/authorized_keys 修改回默认路径，service sshd restart 重启服务
+
+    > ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/69.png)
 
     > 原因：python manage.py runserver 10.10.100.176 8888,这样启动JMS而tornado并没有启动
 
     > 解决： ./service.sh restart 启动JMS
+
+    > ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/68.png)
+
+    > 原因：客户端sshd_config 中 AuthorizedKeysFile   指定了其它用户的公钥
+
+    > 解决：AuthorizedKeysFile   .ssh/authorized_keys 修改回默认路径，service sshd restart 重启服务
+
+    > ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/67.png)
 
     > 原因：添加系统用户设置密码时，用了特殊字符如@、中文等，从jumpserver.log 中可以看到role_pass是串编码
 
@@ -537,3 +547,11 @@ which sudo查看sudo命令的路径是否为/usr/bin/sudo
     > Setting up Install Process
 
     > Package git-1.7.1-4.el6_7.1.x86_64 already installed and latest version
+
+44.  报错如图 
+
+   ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/70.png)
+
+    > 原因：没有jumpserver.conf配置文件（可能被你移动到别目录），或者[base]部分代码不对(被修改过)
+
+    > 解决：cp一份回来
