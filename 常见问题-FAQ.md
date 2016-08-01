@@ -479,3 +479,23 @@ which sudo查看sudo命令的路径是否为/usr/bin/sudo
     > 原因：客户端默认关闭sftp
  
     > 解决：开启sftp
+
+40.  Request Entity Too Large 上传文件请求的实体太大报错如图 
+
+   ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/63.png)
+
+    > 原因：受限于tornado框架，如果想传大文件，需要把upload代理到django
+ 
+    > 解决：
+
+    > 1.start django server 
+
+    > python manage.py runserver 127.0.0.1:8000 
+
+    > 2.nginx.conf 
+
+    > location /file/upload/ { 
+
+    > proxy_pass http://127.0.0.1:8000;
+
+    > }
