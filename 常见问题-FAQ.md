@@ -215,6 +215,18 @@
 
     > 解决：资产的主机名称不要有"/"字符，最好用"_"下划线
 
+    > 原因：连接登陆时间跨天的问题
+
+    > 解决：可以通过创建计划任务，定时修改日志权限
+
+    > vim date.sh
+    `mkdir /opt/jumpserver/logs/tty/$(date +%Y%m%d)`
+    `chmod -R 777 /opt/jumpserver/logs/tty/$(date +%Y%m%d)`
+
+    > crontab -l
+
+    > 1 0 * * * /root/date.sh
+
 14. ServerError: 端口可能不对 Connect SSH Socket Port Error, Please Correct it.
  
     > 原因：后端服务器是否没有启动，关机状态。 
