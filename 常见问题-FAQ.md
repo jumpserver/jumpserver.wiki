@@ -220,6 +220,7 @@
     > 解决：可以通过创建计划任务，定时修改日志权限
 
     > vim date.sh
+
     `mkdir /opt/jumpserver/logs/tty/$(date +%Y%m%d)`
     `chmod -R 777 /opt/jumpserver/logs/tty/$(date +%Y%m%d)`
 
