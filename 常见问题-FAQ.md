@@ -505,3 +505,44 @@ which sudo查看sudo命令的路径是否为/usr/bin/sudo
    ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/64.png)
 
     > 原因：磁盘满了
+
+42.  报错如图 
+
+   ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/65.png)
+
+    > 原因：客户端上给普通用户添加sudo权限作为管理帐号,添加sudo权限语法不对
+
+    > 解决：添加语法请看FAQ第34条
+
+43.  Error: Package: git-1.7.12.4-1.el5.rf.x86_64 (rpmforge)报错如图 
+
+   ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/66.png)
+
+    > 解决：
+    > [root@test28 install]#rpm -qa|grep rpmforge
+
+    > rpmforge-release-0.5.2-2.el6.rf.x86_64
+
+    > [root@test28 install]# rpm --erase rpmforge-release-0.5.2-2.el6.rf.x86_64
+
+    > warning: /etc/yum.repos.d/rpmforge.repo saved as /etc/yum.repos.d/rpmforge.repo.rpmsave
+
+    > [root@test28 install]# yum install git
+
+    > Loaded plugins: fastestmirror, refresh-packagekit, security
+
+    > Loading mirror speeds from cached hostfile
+
+    > Loading mirror speeds from cached hostfile
+
+    > * base: mirrors.yun-idc.com
+
+    > * extras: mirror.bit.edu.cn
+
+    > * updates: mirror.bit.edu.cn
+
+    > Setting up Install Process
+
+    > Package git-1.7.1-4.el6_7.1.x86_64 already installed and latest version
+
+    > Nothing to do
