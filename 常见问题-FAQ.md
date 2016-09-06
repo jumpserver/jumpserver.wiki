@@ -217,7 +217,12 @@
 
     > 原因：登录jms本机
 
-    > 解决：不要登录jms本机
+    > 解决：不要登录jms本机(不能管理本机)
+
+    > 原因：客户端之前安装过0.3.0 版本
+
+    > 解决：cd /etc/profile.d/ 然后删除rm -rf zzjumpserver.sh
+
 
    ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/58.png)
 
