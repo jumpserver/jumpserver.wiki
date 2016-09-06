@@ -375,9 +375,22 @@ which sudo查看sudo命令的路径是否为/usr/bin/sudo
 
    ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/43.png)
 
-    > 原因：后端服务器的sshd_config 中 UsePAM no
+    > 原因：如果推送系统用户时有选:使用密钥,并且推送成功，keys/user目录下key问题
+
+    > 解决：cd /opt/jumpserver/keys/user 然后删除所有key或以登录失败用户名开头的所有key,再尝试登录
+
+    > 原因：客户端的sshd_config 中 UsePAM no
 
     > 解决：改为 UsePAM yes
+
+    > 原因：客户端的.ssh/authorized_keys 文件被人删掉
+
+    > 解决：从其他的正常客户端重新考一份
+
+
+
+
+
 
 29. 推送系统用户报错：FAILED: key cannot be used for signing
 
