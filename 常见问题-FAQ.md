@@ -177,6 +177,10 @@
 
    ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/15.png)
 
+    > 原因：系统默认只允许tty登录
+
+    > 解决：开启允许后台运行:vim /etc/sudoers 需注释掉 #Default requiretty
+
     > 原因：资产不是网络设备而是主机，推送系统用户 使用了模拟推送，此时[]里面是空的
 
     > 解决：选择使用密钥，然后在推送系统用户 
