@@ -219,7 +219,7 @@
 
     > 原因：资产的主机名称有中文
 
-    > 解决：修改主机名,不要有中文
+    > 解决：修改资产的主机名称不要有中文
 
    ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/57.png)
 
