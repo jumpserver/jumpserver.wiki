@@ -294,9 +294,13 @@
 
     > 解决：修改iptablse规则、SElinux关掉
 
-    > 原因：如图
+    > 原因：/权限不对,如图
 
-   ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/71.png)
+   ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/72.png)
+
+    > 解决：修改/权限为555
+
+   ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/73.png)
 
     > 原因：进行二次开发集成了域,而JMS的/etc/passwd下并没有这个用户
 
