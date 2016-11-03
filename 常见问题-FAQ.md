@@ -160,7 +160,7 @@
 
     > 解决：换成Chrome、火狐、360要用极速模式 
 
-12. ./install.py  安装报错  
+12. ./install.py 报错安装Jumpserver依赖的python的库失败
 
    ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/11.png)
 
