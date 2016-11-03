@@ -294,6 +294,10 @@
 
     > 解决：修改iptablse规则、SElinux关掉
 
+    > 原因：如图
+
+   ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/71.png)
+
     > 原因：进行二次开发集成了域,而JMS的/etc/passwd下并没有这个用户
 
 19. jumpserver如何更新代码
