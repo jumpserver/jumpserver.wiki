@@ -233,8 +233,7 @@
 
     > 原因：客户端之前安装过0.3.0 版本或者JMS之前安装是0.3.0版本
 
-    > 解决：cd /etc/profile.d/ 然后删除rm -rf zzjumpserver.sh
-
+    > 解决：cd /etc/profile.d/ && rm -rf zzjumpserver.sh
 
    ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/58.png)
 
