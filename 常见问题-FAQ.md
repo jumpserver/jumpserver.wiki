@@ -223,11 +223,15 @@
 
    ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/57.png)
 
-    > 原因：登录jms本机
+   ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/74.png)
 
-    > 解决：不要登录jms本机(不能管理本机)
+   ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/75.png)
 
-    > 原因：客户端之前安装过0.3.0 版本
+    > 原因：登录JMS本机
+
+    > 解决：不要登录JMS本机(不能管理本机)
+
+    > 原因：客户端之前安装过0.3.0 版本或者JMS之前安装是0.3.0版本
 
     > 解决：cd /etc/profile.d/ 然后删除rm -rf zzjumpserver.sh
 
