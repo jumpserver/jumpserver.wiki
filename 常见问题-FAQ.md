@@ -249,13 +249,17 @@
 
     > 解决：可以通过创建计划任务，定时修改日志权限
 
-    > vim date.sh
+    > vim date.sh 内容如下
 
     > `mkdir /opt/jumpserver/logs/tty/$(date +%Y%m%d)`
 
     > `chmod -R 777 /opt/jumpserver/logs/tty/$(date +%Y%m%d)`
 
-    > crontab -l
+    > crontab -e 添加计划任务,每天0时1分创建或者修改目录
+
+    > `1 0 * * * /root/date.sh`
+
+    > crontab -l 查看计划任务
 
     > 1 0 * * * /root/date.sh
 
