@@ -501,9 +501,13 @@ which sudo查看sudo命令的路径是否为/usr/bin/sudo
 
    ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/53.png)
 
-    > 原因：系统没有安装_ssl module
+   ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/71.png)
+
+    > 原因：通过python交互式下导入ssl报错,说明系统没有安装_ssl module
  
     > 解决：yum install openssl openssl-devel
+
+    > 解决：Ubuntu: apt-get install libssl-dev
  
     > 注：如果是编译安装的python，安装openssl后需重新编译下
 
