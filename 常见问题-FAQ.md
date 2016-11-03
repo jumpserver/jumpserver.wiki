@@ -286,9 +286,13 @@
 
    ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/26.png)
 
-    > 原因：172.19.16.230是Client端（后端服务器），而直接登录后端服务器肯定不对 
+    > 原因：172.19.16.230是客户端,不能直接登录客户端
 
-    > 解决：35054用户应该先登录jumpserver 在跳转登录172.19.16.230 
+    > 解决：35054用户应该先登录JMS在跳转登录172.19.16.230客户端
+
+    > 原因：客户端iptablse或者SElinux 阻止了ssh登陆
+
+    > 解决：修改iptablse规则、SElinux关掉
 
 19. jumpserver如何更新代码
  
@@ -503,7 +507,7 @@ which sudo查看sudo命令的路径是否为/usr/bin/sudo
 
    ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/71.png)
 
-    > 原因：通过python交互式下导入ssl报错,说明系统没有安装_ssl module
+    > 原因：在python交互式下导入ssl报错,说明系统没有安装_ssl module
  
     > 解决：yum install openssl openssl-devel
 
