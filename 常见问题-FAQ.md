@@ -323,7 +323,7 @@
 
    ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/30.png)
 
-    > 原因：后端服务器安装了软件（如devtoolset）会修改PATH 导致sudo命令的路径不是/usr/bin/sudo 
+    > 原因：客户端安装了软件（如devtoolset）会修改PATH 导致sudo命令的路径不是/usr/bin/sudo 
 which sudo查看sudo命令的路径是否为/usr/bin/sudo 
 
     > 解决：可以弄个软链接 或者 把路径改回去 或者 卸载软件 
