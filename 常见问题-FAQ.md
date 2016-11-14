@@ -187,7 +187,7 @@
 
     > 原因：推送系统用户,选择使用密钥推送,此时[]里面有主机名,而终端登陆客户端没问题
 
-    > 解决：先清除浏览器的缓存，在尝试 web terminal登陆，如果不行在删除 /opt/jumpserver/keys/user目录下的key,在次尝试 web terminal登陆
+    > 解决：先清除浏览器的缓存，在尝试 web terminal登陆，如果不行在删除 /opt/jumpserver/keys/user目录下的key，在次尝试 web terminal登陆
 
     > 原因：客户端sshd_config 中 AuthorizedKeysFile     .ssh/abc/authorized_keys 路径修改过
 
