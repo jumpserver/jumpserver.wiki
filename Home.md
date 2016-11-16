@@ -7,6 +7,7 @@
 * [[常见问题 FAQ]]
 * 安装基于：[[RedHat|基于 RedHat 的系统]]，[[Debian|基于 Debian 的系统]]，[[BSD|基于 BSD 的系统]]
 * 客户端：[[RedHat|客户端 RedHat 的系统]]，[[Debian|客户端 Debian 的系统]]，[[BSD|客户端 BSD 的系统]]
+* Docker：[Dockerfile 封装](http://bbs.jumpserver.org/read/717.html)[docker 镜像](http://bbs.jumpserver.org/read/718.html)
 * [[快速开始]]
 * [[安装图解]]
 * [[应用图解]]
