@@ -6,7 +6,7 @@
 
    > yum -y install git
 
-##### 2. 下载jumpserver
+##### 2. 克隆jumpserver
 
    > cd /opt 
 
