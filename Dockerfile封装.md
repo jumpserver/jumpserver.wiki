@@ -104,9 +104,61 @@ services:
 
 ##### 注：
 
-   > 使用MySQL数据库要去掉所有‘#’号注释，（使用SQLite数据库就不需要去掉‘#’号注释，也无需四、安装mariadb） 红色部分是要根据实际情况做相应修改
+   > 使用MySQL数据库要去掉所有‘#’号注释,(使用SQLite数据库就不需要去掉‘#’号注释,也无需四、安装mariadb)红色部分是要根据实际情况做相应修改
  
 ##### 其中
    > - "8888:80"  将宿主机的8888端口映射到容器80端口
  
-   > - "2222:22"  将宿主机的2222端口映射到容器22端口 
+   > - "2222:22"  将宿主机的2222端口映射到容器22端口
+
+#####六、封装 
+
+##### 6.1 执行封装docker-compose命令
+
+   > [root@docker jumpserver]# docker-compose up -d
+
+##### 注：
+
+   > 这步下载很耗时，有可能会假死状态，所以多尝试执行几次
+
+##### 6.2 列出本地所有镜像
+ 
+   > [root@docker jumpserver]# docker images
+
+##### 6.3 列出正在运行的容器
+ 
+   > [root@docker jumpserver]# docker ps 
+
+##### 6.4 登录容器，从6.3可以看出容器ID为f89e5b403db4，shell为/bin/sh
+
+   > [root@docker jumpserver]# docker exec -it f89e5b403db4 /bin/sh
+
+##### 6.5 配置jumpserver.conf 中url = 172.18.0.2
+
+   > /jumpserver # vi jumpserver.conf
+
+##### 6.6 访问 192.168.50.131:8888 登录，默认用户：admin  密码：admin
+
+#####七、设置用ssh登录容器
+
+##### 7.1  在容器上创建.ssh目录
+
+   > /jumpserver # cd ~ && mkdir .ssh && chmod 700 .ssh && cd .ssh
+
+##### 7.2 在宿主机上生成key
+ 
+   > [root@docker jumpserver]# cd ~/.ssh/ 
+
+   > [root@docker .ssh]# ssh-keygen -t  rsa 
+
+##### 7.3 将公共钥匙文件cp到容器的.ssh目录下
+ 
+   > [root@docker .ssh]# docker cp id_rsa.pub f89e5b403db4:/root/.ssh 
+
+##### 7.4  在容器上将公钥加到authorized_keys文件中
+ 
+   > ~/.ssh # cat id_rsa.pub >> authorized_keys 
+
+##### 7.5 在宿主机上用ssh登录容器
+
+   > [root@docker .ssh]# ssh -p 2222 root@192.168.50.131 
