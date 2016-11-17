@@ -161,7 +161,7 @@ services:
 
    > /jumpserver # cd ~ && mkdir .ssh && chmod 700 .ssh && cd .ssh
 
-![webterminal](https://github.com/jumpserver/static/blob/master/wiki/dockerfile/8.png)
+![webterminal](https://github.com/jumpserver/static/blob/master/wiki/dockerfile/9.png)
 
 ##### 7.2 在宿主机上生成key
  
@@ -169,22 +169,22 @@ services:
 
    > [root@docker .ssh]# ssh-keygen -t  rsa
  
-![webterminal](https://github.com/jumpserver/static/blob/master/wiki/dockerfile/9.png)
+![webterminal](https://github.com/jumpserver/static/blob/master/wiki/dockerfile/10.png)
 
 ##### 7.3 将公共钥匙文件cp到容器的.ssh目录下
  
    > [root@docker .ssh]# docker cp id_rsa.pub f89e5b403db4:/root/.ssh 
 
-![webterminal](https://github.com/jumpserver/static/blob/master/wiki/dockerfile/10.png)
+![webterminal](https://github.com/jumpserver/static/blob/master/wiki/dockerfile/11.png)
 
 ##### 7.4  在容器上将公钥加到authorized_keys文件中
  
    > ~/.ssh # cat id_rsa.pub >> authorized_keys 
 
-![webterminal](https://github.com/jumpserver/static/blob/master/wiki/dockerfile/11.png)
+![webterminal](https://github.com/jumpserver/static/blob/master/wiki/dockerfile/12.png)
 
 ##### 7.5 在宿主机上用ssh登录容器
 
    > [root@docker .ssh]# ssh -p 2222 root@192.168.50.131
 
-![webterminal](https://github.com/jumpserver/static/blob/master/wiki/dockerfile/12.png)
+![webterminal](https://github.com/jumpserver/static/blob/master/wiki/dockerfile/13.png)
