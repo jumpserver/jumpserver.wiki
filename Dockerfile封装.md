@@ -141,19 +141,19 @@ services:
 
    > [root@docker jumpserver]# docker exec -it f89e5b403db4 /bin/sh
 
-![webterminal](https://github.com/jumpserver/static/blob/master/wiki/dockerfile/4.png)
+![webterminal](https://github.com/jumpserver/static/blob/master/wiki/dockerfile/5.png)
 
 ##### 6.5 配置jumpserver.conf 中url = 172.18.0.2
 
    > /jumpserver # vi jumpserver.conf
 
-![webterminal](https://github.com/jumpserver/static/blob/master/wiki/dockerfile/5.png)
+![webterminal](https://github.com/jumpserver/static/blob/master/wiki/dockerfile/6.png)
 
 ##### 6.6 访问 192.168.50.131:8888 登录，默认用户：admin  密码：admin
 
-![webterminal](https://github.com/jumpserver/static/blob/master/wiki/dockerfile/6.png)
-
 ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/dockerfile/7.png)
+
+![webterminal](https://github.com/jumpserver/static/blob/master/wiki/dockerfile/8.png)
 
 #####七、设置用ssh登录容器
 
