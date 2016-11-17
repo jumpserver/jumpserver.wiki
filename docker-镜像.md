@@ -26,7 +26,7 @@
  
    > 建议内核版本3.10.0以上 
 
-##### 3.2执行安装docker命令
+##### 3.2 执行安装docker命令
  
    > [root@docker opt]# curl –sSL https://get.docker.com/ | sh 
 
