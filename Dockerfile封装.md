@@ -117,6 +117,8 @@ services:
 
    > [root@docker jumpserver]# docker-compose up -d
 
+![webterminal](https://github.com/jumpserver/static/blob/master/wiki/dockerfile/1.png)
+
 ##### 注：
 
    > 这步下载很耗时，有可能会假死状态，所以多尝试执行几次
