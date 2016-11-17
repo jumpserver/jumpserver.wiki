@@ -12,7 +12,7 @@
 
    > apt-get -y install git
 
-##### 3. 下载jumpserver
+##### 3. 克隆jumpserver
 
    > cd /opt 
 
