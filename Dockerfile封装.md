@@ -123,23 +123,37 @@ services:
 
    > 这步下载很耗时，有可能会假死状态，所以多尝试执行几次
 
+![webterminal](https://github.com/jumpserver/static/blob/master/wiki/dockerfile/2.png)
+
 ##### 6.2 列出本地所有镜像
  
    > [root@docker jumpserver]# docker images
 
+![webterminal](https://github.com/jumpserver/static/blob/master/wiki/dockerfile/3.png)
+
 ##### 6.3 列出正在运行的容器
  
-   > [root@docker jumpserver]# docker ps 
+   > [root@docker jumpserver]# docker ps
+
+![webterminal](https://github.com/jumpserver/static/blob/master/wiki/dockerfile/4.png)
 
 ##### 6.4 登录容器，从6.3可以看出容器ID为f89e5b403db4，shell为/bin/sh
 
    > [root@docker jumpserver]# docker exec -it f89e5b403db4 /bin/sh
 
+![webterminal](https://github.com/jumpserver/static/blob/master/wiki/dockerfile/4.png)
+
 ##### 6.5 配置jumpserver.conf 中url = 172.18.0.2
 
    > /jumpserver # vi jumpserver.conf
 
+![webterminal](https://github.com/jumpserver/static/blob/master/wiki/dockerfile/5.png)
+
 ##### 6.6 访问 192.168.50.131:8888 登录，默认用户：admin  密码：admin
+
+![webterminal](https://github.com/jumpserver/static/blob/master/wiki/dockerfile/6.png)
+
+![webterminal](https://github.com/jumpserver/static/blob/master/wiki/dockerfile/7.png)
 
 #####七、设置用ssh登录容器
 
@@ -147,20 +161,30 @@ services:
 
    > /jumpserver # cd ~ && mkdir .ssh && chmod 700 .ssh && cd .ssh
 
+![webterminal](https://github.com/jumpserver/static/blob/master/wiki/dockerfile/8.png)
+
 ##### 7.2 在宿主机上生成key
  
    > [root@docker jumpserver]# cd ~/.ssh/ 
 
-   > [root@docker .ssh]# ssh-keygen -t  rsa 
+   > [root@docker .ssh]# ssh-keygen -t  rsa
+ 
+![webterminal](https://github.com/jumpserver/static/blob/master/wiki/dockerfile/9.png)
 
 ##### 7.3 将公共钥匙文件cp到容器的.ssh目录下
  
    > [root@docker .ssh]# docker cp id_rsa.pub f89e5b403db4:/root/.ssh 
 
+![webterminal](https://github.com/jumpserver/static/blob/master/wiki/dockerfile/10.png)
+
 ##### 7.4  在容器上将公钥加到authorized_keys文件中
  
    > ~/.ssh # cat id_rsa.pub >> authorized_keys 
 
+![webterminal](https://github.com/jumpserver/static/blob/master/wiki/dockerfile/11.png)
+
 ##### 7.5 在宿主机上用ssh登录容器
 
-   > [root@docker .ssh]# ssh -p 2222 root@192.168.50.131 
+   > [root@docker .ssh]# ssh -p 2222 root@192.168.50.131
+
+![webterminal](https://github.com/jumpserver/static/blob/master/wiki/dockerfile/12.png)
