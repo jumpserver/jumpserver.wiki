@@ -487,7 +487,7 @@ which sudo查看sudo命令的路径是否为/usr/bin/sudo
 
     > useradd user
 
-    > passwd jms
+    > passwd user
 
     > vim /etc/sudoers 添加 user    ALL=(ALL)   NOPASSWD:ALL
 
