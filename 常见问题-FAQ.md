@@ -471,7 +471,25 @@ which sudo查看sudo命令的路径是否为/usr/bin/sudo
 
 34. 使用拥有sudo权限的用户做为管理用户而不使用root 
 
-    > 解决：客户端：vim /etc/sudoers 添加 user    ALL=(ALL)   NOPASSWD:ALL
+    > 解决：
+
+    > 客户端Ubuntu:
+ 
+    > useradd user -r -m -s /bin/bash
+
+    > passwd user
+
+    > vim /etc/sudoers 添加 user    ALL=(ALL)   NOPASSWD:ALL
+
+   ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/50.png)
+
+    > 客户端CentOS：
+
+    > useradd user
+
+    > passwd jms
+
+    > vim /etc/sudoers 添加 user    ALL=(ALL)   NOPASSWD:ALL
 
    ![webterminal](https://github.com/jumpserver/static/blob/master/wiki/faq/50.png)
 
