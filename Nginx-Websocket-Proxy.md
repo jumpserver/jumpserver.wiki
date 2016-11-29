@@ -106,7 +106,7 @@ server {
 
 <pre><code>
 [base]
-url = http://JUMPSERVER_IP
+url = https://JUMPSERVER_IP
 key = uxca4nkzetk08ww0
 ip = JUMPSERVER_HOST
 port = 8000
