@@ -108,7 +108,7 @@ server {
 [base]
 url = https://JUMPSERVER_IP
 key = uxca4nkzetk08ww0
-ip = JUMPSERVER_HOST
+ip = JUMPSERVER_LOCALHOST
 port = 8000
 log = debug
 
@@ -126,5 +126,5 @@ user = jumpserver
 关键字  		 	| 示例          					        | 说明
 ------------- 		| -------------					        |-------
  JUMPSERVER_IP  	| 192.168.20.137                                        |  Jumpserver 服务器IP
- JUMPSERVER_HOST  	| 127.0.0.1						|  Jumpserver 服务器本地IP
+ JUMPSERVER_LOCALHOST  	| 127.0.0.1						|  Jumpserver 服务器本地IP
  debug  	        | warning						| 已线上使用日志级别应该改为warning
