@@ -6,7 +6,7 @@
 * [[名词解释]]
 * 常见问题 FAQ：[[v0.3.2|v0.3.2 常见问题 FAQ]], [[v0.4.0|v0.4.0 常见问题 FAQ]]
 * 安装基于：RedHat [[ v0.3.2|v0.3.2 基于 RedHat 的系统 ]], [[ v0.4.0 |v0.4.0 基于 RedHat 的系统 ]]   Debian [[ v0.3.2|v0.3.2 基于 Debian 的系统 ]], [[ v0.4.0 |v0.4.0 基于 Debian 的系统 ]] BSD [[ v0.3.2|v0.3.2 基于 BSD 的系统]], [[v0.4.0 |v0.4.0 基于 BSD 的系统]]
-* JMS v0.3.2 客户端环境要求：[[RedHat|客户端 RedHat 的系统]]，[[Debian|客户端 Debian 的系统]]，[[BSD|客户端 BSD 的系统]]
+* v0.3.2 客户端环境要求：[[RedHat|客户端 RedHat 的系统]]，[[Debian|客户端 Debian 的系统]]，[[BSD|客户端 BSD 的系统]]
 * Docker：[[封装|Dockerfile 封装]]，[[镜像|Docker 镜像]]
 * [[快速开始]]
 * [[安装图解]]
