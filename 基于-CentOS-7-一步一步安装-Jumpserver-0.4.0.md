@@ -1,11 +1,11 @@
 基于 CentOS 7 一步一步安装 Jumpserver 0.4.0
 
-# 环境
+### 环境
 
 - 系统: CentOS 7
 - IP: 192.168.244.144
 
-一. 准备Python3和Python虚拟环境
+### 一. 准备Python3和Python虚拟环境
 1.1 安装依赖包
 
 ```
@@ -31,7 +31,7 @@ $ source /opt/py3/bin/activate
 (py3) [root@localhost py3]#
 ```
 
-二. 安装Jumpserver 0.4.0
+### 二. 安装Jumpserver 0.4.0
 
 2.1 下载或clone项目
 项目提交较多git clone时较大，你可以选择去github项目页面直接下载 zip包，我的网速好，我直接clone了
@@ -133,7 +133,7 @@ $ python run_server.py
 账号: admin
 密码: admin
 
-三. 安装 SSH Server: Coco
+### 三. 安装 SSH Server: Coco
 
 3.1 下载clone项目
 新开一个终端，连接测试机
@@ -176,7 +176,7 @@ $ ssh -p2222 admin@192.168.244.144
 ```
 
 
-四. 安装 Web Terminal: Luna
+### 四. 安装 Web Terminal: Luna
 新开一个终端，连接测试机，别忘了 source /opt/py3/bin/activate
 4.1 下载clone项目
 ```
