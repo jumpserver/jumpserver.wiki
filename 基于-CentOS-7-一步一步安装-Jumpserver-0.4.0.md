@@ -61,7 +61,8 @@ $ service redis start
 ```
 
 2.5 安装MySQL
-# 本教程使用mysql作为数据库，如果不使用mysql可以跳过相关mysql安装和配置
+本教程使用mysql作为数据库，如果不使用mysql可以跳过相关mysql安装和配置
+
 ```
 # centos7
 $ yum -y install mariadb mariadb-devel mariadb-server # centos7下安装的是mariadb
