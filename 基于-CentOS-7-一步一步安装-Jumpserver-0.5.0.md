@@ -113,6 +113,9 @@ class DevelopmentConfig(Config):
     EMAIL_SUBJECT_PREFIX = '[Jumpserver] '
     SITE_URL = 'http://192.168.244.144:8080'   # 用户收到的邮件，会使用该地址访问
 
+...
+
+config = DevelopmentConfig()  # 确保使用的是刚才设置的配置文件
 ```
 
 **2.8 生成数据库表结构和初始化数据**
