@@ -184,19 +184,21 @@ $ssh admin@192.168.244.144 2222
 
 ### 四. 安装 Web Terminal 前端: Luna
 
-Luna已该为纯前端，需要nginx来运行访问, 这里仅
+Luna已该为纯前端，需要nginx来运行访问
 
 **4.1 下载clone项目**
 
 ```
 $ cd /opt
 $ git clone https://github.com/jumpserver/luna.git
-$ cd luna && npm install && ng build
+$ cd luna && npm install && npm run-script build
+```
 
 或 下载 release包
 
 访问 https://github.com/jumpserver/luna/releases，下载对应release包
-```
+
+按照https://github.com/jumpserver/luna/blob/master/nginx.conf 对nginx进行配置
 
 ### 五. 配置 nginx 整合各组件
 
