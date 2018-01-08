@@ -16,7 +16,7 @@
 
 #### 拓展配置
 
-* Nginx Websocket Proxy 配置文件：[[v0.3.2|v0.3.2 Nginx 配置文件]] [[v0.5.0|v0.5.0 Nginx 配置文件]]
+* Nginx Websocket Proxy 配置文件：[[v0.3.2|v0.3.2 Nginx 配置文件]],[[v0.5.0|v0.5.0 Nginx 配置文件]]
 * [[依赖库]]
 
 #### 开发者文档
