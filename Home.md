@@ -21,9 +21,9 @@
 
 #### 开发文档
 * [REST API规范约定](http://docs.jumpserver.org/zh/docs/api_style_guide.html)
-* 代码规范：[[v0.3.2|v0.3.2 代码规范]]，[[v0.4.0|v0.4.0 代码规范]]
-* API设计规范：[[v0.3.2|v0.3.2 API设计规范]]，[[v0.4.0|v0.4.0 API设计规范]]
-* 单元测试：[[v0.3.2|v0.3.2 单元测试]]，[[v0.4.0|v0.4.0 单元测试]]
+* [Jumpserver 项目规范（Draft)](http://docs.jumpserver.org/zh/docs/python_style_guide.html)
+* [项目骨架](http://docs.jumpserver.org/zh/docs/project_structure.html)
+* [API 文档](http://docs.jumpserver.org/zh/docs/user_api.html)
 * [如何正确的姿势提交PR](https://github.com/jumpserver/jumpserver/wiki/如何正确的姿势提交PR)
 
 #### 链接
