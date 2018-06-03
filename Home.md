@@ -5,7 +5,7 @@
 * [[概览]]
 * [[名词解释]]
 * 常见问题 FAQ：[[v0.3.2|v0.3.2 常见问题 FAQ]], [v1.3.x](http://docs.jumpserver.org/zh/docs/faq.html)
-* 安装基于：RedHat [[ v0.3.2|v0.3.2 基于 RedHat ]], [v1.3.x](http://docs.jumpserver.org/zh/docs/step_by_step.html) Debian [[ v0.3.2|v0.3.2 基于 Debian ]], [v1.3.x](http://docs.jumpserver.org/zh/docs/setup_by_ubuntu.html) BSD [[ v0.3.2|v0.3.2 基于 BSD ]], [[v0.5.0 |v0.5.0 基于 BSD ]]
+* 安装基于：RedHat [[ v0.3.2|v0.3.2 基于 RedHat ]], [v1.3.x](http://docs.jumpserver.org/zh/docs/step_by_step.html), Debian [[ v0.3.2|v0.3.2 基于 Debian ]], [v1.3.x](http://docs.jumpserver.org/zh/docs/setup_by_ubuntu.html), BSD [[ v0.3.2|v0.3.2 基于 BSD ]], [[v0.5.0 |v0.5.0 基于 BSD ],
 * 客户端环境要求：RedHat [[v0.3.2|v0.3.2 客户端 RedHat ]]，Debian [[v0.3.2|v0.3.2 客户端 Debian ]]，BSD [[v0.3.2|v0.3.2 客户端 BSD ]]
 * Docker：[[封装|Dockerfile 封装]]，[[镜像|Docker 镜像]]
 * [[快速开始]]
