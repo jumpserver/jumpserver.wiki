@@ -1,4 +1,4 @@
-**[wiki 内容已经过时，请参考最新的官方文档](http://docs.jumpserver.org)**
+**[Wiki 内容已经过时，请参考最新的官方文档](http://docs.jumpserver.org)**
 
 ## 中文指南
 
