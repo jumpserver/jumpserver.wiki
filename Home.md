@@ -1,4 +1,4 @@
-## 文档 已迁移到独立站
+## 文档
 * [文档站点](http://docs.jumpserver.org)
 
 ## FAQ
